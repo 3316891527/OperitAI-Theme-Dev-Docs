@@ -1,0 +1,346 @@
+{
+  "format": "oktheme",
+  "schema": 1,
+  "name": "原生主题入门示例",
+  "author": "示例制作者",
+  "config": {
+    "avatar_shape": "circle",
+    "background_image_uri": null,
+    "background_media_type": "image",
+    "bubble_ai_custom_font_path": null,
+    "bubble_ai_font_type": "system",
+    "bubble_ai_image_uri": null,
+    "bubble_ai_system_font_name": "default",
+    "bubble_image_render_mode": "tiled_nine_slice",
+    "bubble_user_custom_font_path": null,
+    "bubble_user_font_type": "system",
+    "bubble_user_image_uri": null,
+    "bubble_user_system_font_name": "default",
+    "chat_style": "cursor",
+    "user_chat_style": "cursor",
+    "ai_chat_style": "cursor",
+    "custom_ai_avatar_uri": null,
+    "custom_font_path": null,
+    "custom_user_avatar_uri": null,
+    "font_type": "system",
+    "input_style": "agent",
+    "on_color_mode": "auto",
+    "system_font_name": "default",
+    "theme_mode": "light",
+    "bubble_ai_bubble_liquid_glass": false,
+    "bubble_ai_bubble_water_glass": false,
+    "bubble_ai_rounded_corners_enabled": true,
+    "bubble_ai_use_custom_font": false,
+    "bubble_ai_use_image": false,
+    "bubble_rounded_corners_enabled": true,
+    "bubble_show_avatar": true,
+    "bubble_user_bubble_liquid_glass": false,
+    "bubble_user_bubble_water_glass": false,
+    "bubble_user_use_custom_font": false,
+    "bubble_user_use_image": false,
+    "bubble_wide_layout_enabled": false,
+    "chat_header_overlay_mode": false,
+    "chat_header_transparent": false,
+    "chat_input_floating": false,
+    "chat_input_liquid_glass": false,
+    "chat_input_transparent": false,
+    "chat_input_water_glass": false,
+    "cursor_user_bubble_follow_theme": true,
+    "cursor_user_bubble_liquid_glass": false,
+    "cursor_user_bubble_water_glass": false,
+    "glass_ai_message_custom_parameters": false,
+    "glass_conversation_list": false,
+    "glass_conversation_region_custom_parameters": false,
+    "glass_input_custom_parameters": false,
+    "glass_package_cards": false,
+    "glass_package_region_custom_parameters": false,
+    "glass_settings_cards": false,
+    "glass_settings_region_custom_parameters": false,
+    "glass_sidebar_buttons_custom_parameters": false,
+    "glass_sidebar_custom_parameters": false,
+    "glass_user_message_custom_parameters": false,
+    "navigation_drawer_button_liquid_glass": false,
+    "navigation_drawer_water_glass": false,
+    "show_chat_floating_dots_animation": true,
+    "show_input_processing_status": true,
+    "show_message_timestamp": false,
+    "show_message_timing_stats": false,
+    "show_message_token_speed": false,
+    "show_message_token_stats": false,
+    "show_model_name": false,
+    "show_model_provider": false,
+    "show_role_name": true,
+    "show_status_tags": true,
+    "show_thinking_process": true,
+    "show_user_name": true,
+    "use_background_blur": false,
+    "use_background_image": false,
+    "use_custom_colors": false,
+    "use_custom_font": false,
+    "use_custom_navigation_drawer_accent_color": false,
+    "use_custom_navigation_drawer_background_color": false,
+    "use_system_theme": true,
+    "video_background_loop": true,
+    "video_background_muted": true,
+    "bubble_ai_bubble_color": null,
+    "bubble_ai_text_color": null,
+    "bubble_user_bubble_color": null,
+    "bubble_user_text_color": null,
+    "cursor_user_bubble_color": null,
+    "custom_navigation_drawer_accent_color": null,
+    "custom_navigation_drawer_background_color": null,
+    "custom_primary_color": null,
+    "custom_secondary_color": null,
+    "package_add_button_color": null,
+    "package_market_button_color": null,
+    "thinking_particle_color": -1,
+    "avatar_corner_radius": 8.0,
+    "background_blur_radius": 10.0,
+    "background_image_opacity": 0.3,
+    "bubble_ai_bubble_opacity": null,
+    "bubble_ai_content_padding_left": 12.0,
+    "bubble_ai_content_padding_right": 12.0,
+    "bubble_ai_image_crop_bottom": 0.0,
+    "bubble_ai_image_crop_left": 0.0,
+    "bubble_ai_image_crop_right": 0.0,
+    "bubble_ai_image_crop_top": 0.0,
+    "bubble_ai_image_repeat_end": 0.65,
+    "bubble_ai_image_repeat_start": 0.35,
+    "bubble_ai_image_repeat_y_end": 0.65,
+    "bubble_ai_image_repeat_y_start": 0.35,
+    "bubble_ai_image_scale": 1.0,
+    "bubble_content_padding_left": 12.0,
+    "bubble_content_padding_right": 12.0,
+    "bubble_user_bubble_opacity": null,
+    "bubble_user_image_crop_bottom": 0.0,
+    "bubble_user_image_crop_left": 0.0,
+    "bubble_user_image_crop_right": 0.0,
+    "bubble_user_image_crop_top": 0.0,
+    "bubble_user_image_repeat_end": 0.65,
+    "bubble_user_image_repeat_start": 0.35,
+    "bubble_user_image_repeat_y_end": 0.65,
+    "bubble_user_image_repeat_y_start": 0.35,
+    "bubble_user_image_scale": 1.0,
+    "chat_input_opacity": null,
+    "cursor_ai_bubble_opacity": null,
+    "cursor_user_bubble_opacity": null,
+    "font_scale": 1.0,
+    "glass_ai_message_blur_radius": 12.0,
+    "glass_ai_message_edge_width": 0.4,
+    "glass_ai_message_highlight_alpha": 0.18,
+    "glass_ai_message_shadow_radius": 4.0,
+    "glass_ai_message_tint_opacity": 0.24,
+    "glass_blur_radius": 12.0,
+    "glass_conversation_region_blur_radius": 12.0,
+    "glass_conversation_region_edge_width": 0.4,
+    "glass_conversation_region_highlight_alpha": 0.18,
+    "glass_conversation_region_shadow_radius": 4.0,
+    "glass_conversation_region_tint_opacity": 0.24,
+    "glass_edge_width": 0.4,
+    "glass_highlight_alpha": 0.18,
+    "glass_input_blur_radius": 12.0,
+    "glass_input_edge_width": 0.4,
+    "glass_input_highlight_alpha": 0.18,
+    "glass_input_shadow_radius": 4.0,
+    "glass_input_tint_opacity": 0.24,
+    "glass_package_region_blur_radius": 12.0,
+    "glass_package_region_edge_width": 0.4,
+    "glass_package_region_highlight_alpha": 0.18,
+    "glass_package_region_shadow_radius": 4.0,
+    "glass_package_region_tint_opacity": 0.24,
+    "glass_settings_region_blur_radius": 12.0,
+    "glass_settings_region_edge_width": 0.4,
+    "glass_settings_region_highlight_alpha": 0.18,
+    "glass_settings_region_shadow_radius": 4.0,
+    "glass_settings_region_tint_opacity": 0.24,
+    "glass_shadow_radius": 4.0,
+    "glass_sidebar_blur_radius": 12.0,
+    "glass_sidebar_buttons_blur_radius": 12.0,
+    "glass_sidebar_buttons_edge_width": 0.4,
+    "glass_sidebar_buttons_highlight_alpha": 0.18,
+    "glass_sidebar_buttons_shadow_radius": 4.0,
+    "glass_sidebar_buttons_tint_opacity": 0.24,
+    "glass_sidebar_edge_width": 0.4,
+    "glass_sidebar_highlight_alpha": 0.18,
+    "glass_sidebar_shadow_radius": 4.0,
+    "glass_sidebar_tint_opacity": 0.24,
+    "glass_tint_opacity": 0.24,
+    "glass_user_message_blur_radius": 12.0,
+    "glass_user_message_edge_width": 0.4,
+    "glass_user_message_highlight_alpha": 0.18,
+    "glass_user_message_shadow_radius": 4.0,
+    "glass_user_message_tint_opacity": 0.24
+  },
+  "layout": {
+    "chat_settings_button_end_padding": 2,
+    "chat_area_horizontal_padding": 16,
+    "global_text_line_height_multiplier": 1,
+    "global_text_letter_spacing": 0,
+    "ai_markdown_paragraph_spacing": 12
+  },
+  "script": {
+    "apiVersion": 1,
+    "entry": "assets/main.js",
+    "assets": {},
+    "appearance": {
+      "apiVersion": 1,
+      "palette": {
+        "light": {
+          "primary": "#386A4C",
+          "onPrimary": "#FFFFFF",
+          "primaryContainer": "#BAF0C9",
+          "onPrimaryContainer": "#00210F",
+          "background": "#F6FBF4",
+          "onBackground": "#181D19",
+          "surface": "#F6FBF4",
+          "onSurface": "#181D19",
+          "outline": "#717972"
+        },
+        "dark": {
+          "primary": "#A0D5AE",
+          "onPrimary": "#07381D",
+          "primaryContainer": "#205134",
+          "onPrimaryContainer": "#BAF0C9",
+          "background": "#101511",
+          "onBackground": "#DFE4DD",
+          "surface": "#101511",
+          "onSurface": "#DFE4DD",
+          "outline": "#8B938C"
+        }
+      },
+      "typography": {
+        "family": "sans-serif",
+        "scale": 1,
+        "lineHeight": 1.05,
+        "letterSpacing": 0,
+        "color": null
+      },
+      "surfaces": {
+        "background": {
+          "layers": []
+        },
+        "composer": {
+          "shape": {
+            "type": "rounded",
+            "radius": 20
+          },
+          "padding": {
+            "start": 4,
+            "top": 2,
+            "end": 4,
+            "bottom": 2
+          },
+          "strokeColor": "#80386A4C",
+          "strokeWidth": 1,
+          "minHeight": 48,
+          "states": {
+            "focused": {
+              "strokeWidth": 2
+            }
+          }
+        },
+        "userMessage": {
+          "shape": {
+            "type": "rounded",
+            "radius": 16
+          },
+          "fillColor": "#BAF0C9",
+          "contentColor": "#00210F",
+          "padding": {
+            "start": 2,
+            "top": 2,
+            "end": 2,
+            "bottom": 2
+          },
+          "messageWidth": 0.9
+        },
+        "userAvatar": {
+          "size": 36,
+          "shape": {
+            "type": "rounded",
+            "radius": 12
+          }
+        },
+        "assistantAvatar": {
+          "size": 36,
+          "shape": {
+            "type": "rounded",
+            "radius": 12
+          }
+        },
+        "button": {
+          "shape": {
+            "type": "rounded",
+            "radius": 12
+          },
+          "states": {
+            "pressed": {
+              "opacity": 0.85
+            },
+            "disabled": {
+              "opacity": 0.45
+            }
+          }
+        },
+        "navigationItem": {
+          "shape": {
+            "type": "rounded",
+            "radius": 12
+          },
+          "states": {
+            "selected": {
+              "strokeColor": "#80386A4C",
+              "strokeWidth": 1
+            }
+          }
+        }
+      },
+      "modes": {
+        "dark": {
+          "surfaces": {
+            "userMessage": {
+              "shape": {
+                "type": "rounded",
+                "radius": 16
+              },
+              "fillColor": "#205134",
+              "contentColor": "#BAF0C9",
+              "padding": {
+                "start": 2,
+                "top": 2,
+                "end": 2,
+                "bottom": 2
+              },
+              "messageWidth": 0.9
+            }
+          },
+          "typography": {
+            "family": "sans-serif",
+            "scale": 1,
+            "lineHeight": 1.05,
+            "letterSpacing": 0,
+            "color": "#E0EBDD"
+          }
+        },
+        "light": {
+          "typography": {
+            "family": "sans-serif",
+            "scale": 1,
+            "lineHeight": 1.05,
+            "letterSpacing": 0,
+            "color": "#26332B"
+          }
+        }
+      }
+    },
+    "studio": {
+      "id": "native_theme_starter",
+      "name": "原生主题入门示例",
+      "author": "示例制作者",
+      "version": "1.0.0",
+      "description": "无外部素材的静态外观与 JS 组合示例",
+      "license": "",
+      "folders": []
+    }
+  }
+}
