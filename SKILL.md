@@ -1,24 +1,24 @@
 ---
 name: Operit_Theme_DEV
-description: 帮助制作、调整、排查和打包 Operit 原生主题（.oktheme），涵盖主题工作室、明暗外观、JSON、QuickJS、图标素材、文字装饰与响应式布局。
+description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）。支持在主题工作室与用户协作开发，用 operit_editor 编辑私有工程、管理素材、对比明暗预览，并按授权交付。涵盖 JSON、QuickJS、文字装饰和响应式布局。
 ---
 
 # Operit 主题制作
 
-用于 Operit 角色或角色组的原生主题。先判断交付物是局部字段、静态外观、脚本工程还是完整主题包。只在目标不明确时询问应用版本、要改的界面、明暗模式和需保留的已有设置。所有相对路径均从本技能目录读取。
+用户只问写法时，直接给字段、示例或排错方法，不创建工程。用户要一起改主题、看实物或沿用上次的版本时，读[协作开发](references/theme_collaboration.md)，优先使用当前设备的工作室。只有来源、目标角色或交付范围不清楚时才追问。
 
-## 按需读取资料
+## 协作开发
 
-- 第一次制作：读 [入门示例](references/starter/README.md) 和 [制作手册](references/theme_authoring_guide.md#quickstart)。
-- 修改现有主题：先读用户提供的工程清单和当前入口。用 [能力目录](references/capabilities.json) 确认目标 ID，再查 [字段与范围](references/theme_authoring_guide.md) 及 [设置参考](references/theme_settings_reference.md)。
-- 渐变、页面、模糊、文字和交互：查 [外观扩展](references/theme_foundation_extensions.md)。聊天正文的正则与 Markdown 样式见 [文字装饰](references/theme_script_api.md#聊天正文文字装饰器)。
-- 动态效果：查 [脚本 API](references/theme_script_api.md)、[类型声明](references/oktheme.d.ts) 与 [窗口环境](references/theme_viewport.md)。更多示例见 [索引](index.md)。
-- 排错：使用 [工作室诊断](references/theme_source_assistance.md) 和 [验收清单](references/acceptance-current.md)，对照用户安装包的能力查询，不把旧构建当成最新版本。
+1. **先查能做什么。** 启用 `operit_editor`，向 `operit_editor:operit_editor` 传 `{"args":["help","theme_studio"]}`。用 `inspect` 核对当前可用动作、素材来源和预览通路。正文是 `args` 的第三个字符串，一次只传一个 JSON 对象。按需查[命令速查](references/theme_studio_commands.md)。没有可用命令时，说明限制，提供手动操作或文件方案，不声称已改到手机里。
+2. **确认从哪一版开始。** 继续协作用 `project_show`；缺工程 ID 时先 `project_list`。新开副本时区分已应用脚本、已保存的工作室草稿、预设、空白工程和用户给的主题包。不要把上次的私有副本当作用户刚手改的草稿，也不要每轮重新创建副本。
+3. **读后再改。** 记录目标、`project_id` 和 `revision`。先查实际入口、相关字段和模式覆盖，再做小范围 `source_patch`。写入使用读到的 `expected_revision` 和本次独立的 `request_id`。保留无关设置、素材和用户手改。冲突时读回并对比，不强行覆盖。
+4. **用结果解释变化。** 检查 `pending_files`、`valid` 和 `diagnostics`。用 `validate` 的 `full` 检查明暗两种模式；外观未生效时用 `resolve` 区分模式覆盖和 JS 改写。能取景时用 `preview` 比较修改前后。只发给聊天的图片不表示模型看到了；未实际看到画面就不评价观感。
+5. **按用户要求停在正确位置。** “先看看”只做私有副本和预览。保存到工作室、暂存到角色编辑页、正式应用、导出和撤回是不同操作。写回前核对最新绑定、未保存编辑与授权；只在用户明确要求时执行对应操作。交付说明改了什么、改到哪里、是否生效及还没验证什么。保留继续编辑所需的工程和版本信息。
 
-## 制作与交付
+## 手动制作与查阅
 
-1. 能用静态字段表达的效果优先修改 `theme.json`，保留未指定字段、原有素材与深浅色差异。不要把界面外观配置解释为可以创建业务控件或改写应用逻辑。
-2. 需要 JS 时使用单文件 CommonJS，保留 `context.appearance` 和原有嵌套字段，不修改只读上下文。TS 及 `.d.ts` 仅供外部制作；不要当成可导入的 JS。检查素材路径、已声明 ID、容量限制与设备 API 要求。
-3. 区分 [工程清单](references/starter/manifest.json) 和 [完整包根清单](references/starter-package-manifest.json)。完整 `.oktheme` 是 ZIP 容器，根目录直接包含 `manifest.json`，入口和素材使用清单指定的相对路径，不要套一层目录。参考 [示例包](references/starter.oktheme) 和 [打包说明](references/theme_authoring_guide.md#sharing)。
-4. 编辑前保留原始文件，在副本上制作，作品不要存放在技能的 `references/` 内。不要自行覆盖用户正在使用的主题。交付时说明修改了什么、从哪里导入、如何预览与保存，以及哪些检查尚未完成。
-5. JSON 校验、文件核对与 JS 语法检查不等于 QuickJS 运行或 Android 真机验收。没有实测时不要声明渲染效果已验证。
+- 入门：读[示例工程](references/starter/README.md)与[第一次制作](references/theme_authoring_guide.md#quickstart)。所有路径相对本技能目录。制作前保留原件，作品另存到技能目录之外，更新会替换 `references/`。
+- 静态外观：优先改 `theme.json`。按[能力清单](references/capabilities.json)确认目标 ID，按[制作手册](references/theme_authoring_guide.md)查字段和范围。外观不能创建业务控件或改写按钮逻辑。
+- 动态外观：使用单文件 CommonJS，保留 `context.appearance` 和原有嵌套字段，不写入只读上下文。查[脚本 API](references/theme_script_api.md)、[设置键](references/theme_settings_reference.md)、[窗口环境](references/theme_viewport.md)和[类型声明](references/oktheme.d.ts)。TS 和 `.d.ts` 不可直接作为入口导入。
+- 细节：查[渐变、页面与文字](references/theme_foundation_extensions.md)、[聊天文字装饰](references/theme_script_api.md#聊天正文文字装饰器)、[源码诊断](references/theme_source_assistance.md)与[问题定位](references/theme_authoring_guide.md#troubleshooting)。
+- 打包：区分[工程清单](references/starter/manifest.json)和[完整包根清单](references/starter-package-manifest.json)。`.oktheme` 是 ZIP，根目录直接放 `manifest.json`，入口和素材按清单相对路径放置，不嵌套外层目录。参见[打包与分享](references/theme_authoring_guide.md#sharing)。语法检查、脚本求值、原生预览与实际应用分别说明。

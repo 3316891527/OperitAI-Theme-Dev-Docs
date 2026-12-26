@@ -1,12 +1,12 @@
 # 原生主题制作资料
 
-这份资料覆盖当前 Kotlin 运行时已经接受的主题字段。机器协议保持 `apiVersion: 1`，主题完整包使用 `.oktheme`。制作能力和未来接口建议分别记录，不把静态核对当作手机实测。
+想和助手一起做，先看[协作开发](theme_collaboration.md)和[工作室命令速查](theme_studio_commands.md)。想手动改源码，从[入门工程](starter/README.md)开始。两种方式使用相同的主题字段，但私有副本与手机工作室草稿不是同一份文件。
 
 先读[能力与接口索引](theme_capabilities.md)，再按效果查[制作手册](theme_authoring_guide.md)和[渐变、页面与文字扩展](theme_foundation_extensions.md)。已有主题参数可查[只读设置参考](theme_settings_reference.md)，流程与归档规则见[接口概览](theme_script_api.md)。
 
 工作室源码页提供停笔检查、错误位置跳转、JSON 字段/目标/枚举/真实素材补全，以及当前安装包与 Android 系统的能力查询。JS 语法检查只编译，不执行脚本。操作与错误示例见[源码辅助](theme_source_assistance.md)。
 
-新增[只读窗口环境](theme_viewport.md)供响应式外观使用；`context.viewport` 及其字段由运行时冻结，不能赋值、删除或替换。
+[只读窗口环境](theme_viewport.md)供响应式外观使用；`context.viewport` 及其字段由运行时冻结，不能赋值、删除或替换。
 
 ## 可以直接使用的文件
 
@@ -25,15 +25,6 @@
 
 主题工作室“导入工程”只载入脚本工程；“应用到角色草稿”后还需在主题页保存。参数码不携带脚本或素材；完整主题导入按完整替换处理。源码编辑器使用独立浅深配色，主题颜色不影响代码可读性。
 
-## 导出一份本地制作资料
+## 交付前
 
-在 Operit 应用源码仓库根目录执行：
-
-```sh
-node tools/theme_authoring.mjs --check
-node tools/theme_authoring.mjs --output /tmp/theme-authoring-new
-```
-
-导出路径必须尚不存在。导出的链接会指向本地文件或固定提交的仓库源码，附带能力清单、来源信息和 SHA-256 清单。可以把它作为新的制作资料目录；合入既有目录前保留作者笔记和已经填写的验收记录。
-
-源码可读性专项见[本次验收说明](theme_source_acceptance.md)。设备验收见[基础验收步骤](acceptance-current.md)及导出目录中的 `acceptance-current.md`。旧工程和旧构建的验收结果不自动代表本修订通过。
+先做[作品自查](theme_authoring_guide.md#review)。完整包和脚本工程的清单层级不同，参见[打包与分享](theme_authoring_guide.md#sharing)。[返回总索引](../index.md)

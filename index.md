@@ -1,15 +1,21 @@
 # 主题开发资料索引
 
-[仓库首页](README.md) · [技能说明](SKILL.md) · [资料版本](NOTICE.md)
+[仓库首页](README.md) · [技能说明](SKILL.md) · [来源与许可](NOTICE.md)
 
-## 01 · 从零开始
+## 01 · 协作开发
+
+- [选择工程来源](references/theme_collaboration.md#start) · [从模板到圆角对比图](references/theme_collaboration.md#example)
+- [手动修改后继续协作](references/theme_collaboration.md#handoff) · [选图片、动图和字体](references/theme_collaboration.md#media)
+- [保存、交付与撤回](references/theme_collaboration.md#delivery) · [32 个命令速查](references/theme_studio_commands.md) · [处理冲突和异常](references/theme_studio_commands.md#errors)
+
+## 02 · 手动制作
 
 - [主题工作室的制作流程](references/theme_script_api.md#制作流程)
 - [JSON 与 JavaScript 制作手册](references/theme_authoring_guide.md)
 - [无外部素材入门工程](references/starter/README.md)：[静态外观](references/starter/theme.json)、[工程清单](references/starter/manifest.json)、[入口脚本](references/starter/assets/main.js)
 - 完整主题：[下载归档](references/starter.oktheme) · [在线查看包清单](references/starter-package-manifest.json)
 
-## 02 · 字段与能力
+## 03 · 字段与能力
 
 - [能力索引](references/theme_capabilities.md) · [机器可读清单](references/capabilities.json)
 - [设置键名、默认值和范围](references/theme_settings_reference.md)
@@ -17,7 +23,7 @@
 - [只读窗口参数](references/theme_viewport.md) · [主题脚本 API](references/theme_script_api.md)
 - [编辑、补全与诊断](references/theme_source_assistance.md)
 
-## 03 · 参考代码
+## 04 · 参考代码
 
 | 文件 | 用途 |
 | --- | --- |
@@ -29,8 +35,7 @@
 | [capabilities.js](references/capabilities.js) | 多项能力组合 |
 | [message-text-decorators.js](references/message-text-decorators.js) | 正则与 Markdown 文字装饰 |
 
-## 04 · 验收与来源
+## 05 · 排错与分享
 
-- [手机基础验收](references/acceptance-current.md) · [工作室源码专项](references/theme_source_acceptance.md)
-- [历史回归范围](references/verification-current.md) · [窗口环境验证记录](references/viewport-verification.md)（仅对应原项目当时的修订）
-- [资料目录说明](references/README.md) · [来源及许可](NOTICE.md)
+- [常见错误与检查顺序](references/theme_authoring_guide.md#troubleshooting) · [交付前自查](references/theme_authoring_guide.md#review)
+- [完整主题与参数分享码](references/theme_authoring_guide.md#sharing) · [资料目录](references/README.md) · [来源与许可](NOTICE.md)

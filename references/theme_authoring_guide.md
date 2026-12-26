@@ -1,6 +1,6 @@
 # 原生主题 JSON 与 JavaScript 制作手册
 
-本文按 `dev@0a7e31d849375f6620f26798824be1e030e3094b` 的运行时模型和校验器核对，并依据主项目 PR #304 补充源码配色、诊断、补全与能力查询；旧安装包的制作界面以实际版本为准。机器协议为 `apiVersion: 1`，完整主题包为 `schema: 1`；这些数字不表示应用发布版本。字段经过源码核对，示例的验证状态见文末。
+本手册介绍静态配置、脚本和打包。脚本使用 `apiVersion: 1`，完整包使用 `schema: 1`，它们与应用版本号不同。要让助手直接修改手机上的工程，先看[主题工作室协作开发](theme_collaboration.md)。
 
 从零开始请先读“第一次制作”和“文件放在哪里”，再按需要查字段。只读主题设置的完整键名、默认值和范围见 [主题设置参数目录](theme_settings_reference.md)。接口概览见 [原生外观接口](theme_script_api.md)，可复制文件见 [入门工程](starter/README.md)，编辑器类型提示见 [TypeScript 声明](oktheme.d.ts)。
 
@@ -10,7 +10,7 @@
 - [外观顶层](#appearance)、[原生区域与扩展目标](#surfaces)、[区域字段](#surface-fields)、[配色](#palette)、[排版](#typography)
 - [浅深模式](#modes)、[交互状态](#states)、[图标](#icons)、[图层](#layers)、[资源](#assets)
 - [JS 契约](#javascript)、[执行与容量上限](#limits)、[保存和工程信息](#workflow)、[打包分享](#sharing)、[排错](#troubleshooting)
-- [16 场景手机验收](acceptance-current.md)，包含独立结果表并映射完整回归
+- [协作开发与预览](theme_collaboration.md#example)、[交付前自查](#review)
 
 <a id="capabilities"></a>
 ## 能制作什么
@@ -662,13 +662,13 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 <a id="workflow"></a>
 ## 工作室同步、保存和工程信息
 
-聊天场景下拉分别提供“聊天 · 经典”和“聊天 · 智能体”。消息直接使用双方 Cursor/Bubble 组件，顶栏与当前主聊天页共用 MainChatControlsContent，输入框和经典设置条与正式界面共用展示入口。侧栏共用正式布局、历史行、插件入口和导航项；常用组件复用设置卡片、列表、按钮和工具调用条，选择弹窗、底部面板或菜单后可以打开真实原生窗口查看。预览使用固定消息与历史样例，选择罩接收点击，不发送请求或改写会话；实际内容、运行状态、系统栏和可用空间仍影响最终画面，不能据此承诺所有页面逐像素一致。
+聊天预览可切换“聊天 · 经典”和“聊天 · 智能体”。检查消息、顶栏、输入栏和弹起菜单时，选与日常使用相同的输入风格。需要确认侧栏、按钮或工具卡时，切换到对应的导航或组件场景。固定样例不会发送消息，实际文字长度、屏幕空间和系统栏仍会影响最终效果。
 
 新工程的 `assets/main.js` 默认使用多行与四空格缩进；不会自动重排导入的任意 JavaScript。颜色方块的棋盘格表达透明或继承，并裁剪在方块自身的圆角边界内。直角仍由 `rounded + radius: 0` 表达，切回圆角或切角会恢复正半径。
 
-图片模糊的编辑器和协议上限统一为 8 dp，使用独立的原生渲染节点录制素材，并按图层、图片、尺寸、密度与透明度变化更新缓存，不复用当前正文绘制作用域。此前开发工程中大于 8 的数值须调整后再导入；降低上限和改变绘制路径仍需在实际 Android 设备上检查持续拖动与性能。
+单个图片图层的模糊上限为 8 dp，超过上限的数值要在导入前调整。大面积模糊的流畅度需要在目标设备上确认。
 
-场景、工程操作、源码文件、添加资源和图层共用自定义锚定菜单。场景与源码文件会标记当前选项，选择后关闭菜单；返回键或点击菜单外可取消。长菜单可以滚动，展开方向按窗口空间与布局方向确定。属性数值、色相和透明度滑杆使用项目统一的细轨圆形样式，数值范围和历史合并规则沿用原设置。
+场景与文件菜单会标记当前选项。返回键或点击菜单外可取消。在“资源”子目录中，顶部返回与系统边缘返回都会先上移一级，到根目录后才离开工作室。
 
 “设计”“源码”“资源”操作同一份工程。源码有未同步修改时，切换文件或工作区会先校验同步；失败会保留文本并阻止切换、应用或导出。源码页直接嵌入工作区同一套原生文本编辑器，共用语法高亮、补全浮层、查找替换、符号栏和设置。高亮只添加颜色，不插入字符或调整缩进。源码文件行提供撤销、重做、保存、编辑和更多工具，主题工程操作收进“编辑 → 工程选项”，源码模式隐藏重复的顶部工程按钮和底部保存／应用栏。“编辑 → 格式化”采用当前缩进设置，只调整字符串外的空白且可一次撤销；普通工作区 JSON 也提供此操作。能力查询、同步和问题详情位于编辑菜单，错误采用波浪线和光标附近浮层。切换文件或标签保留本次会话的光标、滚动及各文件独立历史，真实外部内容变更会刷新对应文档。共享编辑器还提供圆括号、方括号、花括号的匹配高亮和跳转，普通文本也可使用。开启自动缩进时，单独输入 `{` 后在行尾回车会补齐对齐的 `}`，光标留在中间缩进后；已有配对不重复补写，整次回车可一次撤销。具体操作见[源码辅助](theme_source_assistance.md)。JS 同步保存源码不等于脚本已在 Android 成功执行，应用与导出会验证浅色、深色两套结果及资源。
 
@@ -676,14 +676,14 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 
 | 操作 | 保存或改变什么 |
 | --- | --- |
-| 保存工程草稿 | 所选角色/角色组的制作进度，下次进入继续编辑；成功使用 OK Toast 提示 |
+| 保存工程草稿 | 所选角色/角色组的制作进度，下次进入继续编辑 |
 | 应用到角色草稿 | 校验两种模式，把工程引用写入当前主题页草稿 |
 | 主题页保存 | 持久保存角色主题及相应主题页改动 |
 | 工作室导出工程 | 直接导出当前工程及当前主题参数/布局，不要求先应用 |
 | 工作室导入工程 | 只载入 `.oktheme` 中的脚本工程，要求包内有 `script` |
 | 原主题页完整主题导入 | 预览、确认并应用完整包的角色参数、布局和脚本 |
 
-工程草稿按角色作用域保存在应用私有目录的 ZIP 中。theme.json 与 manifest.json 是工程配置的编辑视图，JS 来自工程入口；源码页无需额外跳转。JSON 的原始空白排版仅在本次会话内保留，保存 ZIP 时仍按配置序列化。换角色时应检查目标角色和当前草稿。
+工程草稿按角色或角色组分别保存。`theme.json` 与 `manifest.json` 是同一工程的不同视图；JS 来自实际入口。换角色前先确认目标并保存手改。助手制作副本与手动草稿的交接方式见[手动修改后继续协作](theme_collaboration.md#handoff)。
 
 `StudioMetadata` 全字段如下：
 
@@ -716,7 +716,9 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 
 关系可以按路径理解：工作室 `theme.json` → 工作室 `manifest.appearance` → 完整包根 `manifest.script.appearance`。JS 和素材按入口与映射中的相对路径加入包。根清单不接受额外字段。
 
-建议通过工作室导出完整包，让应用补齐传统主题参数、布局和媒体引用。只把外观 JSON 改扩展名为 `.oktheme`，或只压缩工作室清单和 JS，无法得到完整主题包。应用内部脚本资源 ZIP 也不是对外分享格式。
+协作导出默认用 `neutral`，不会携带当前角色偏好与布局；若要连同角色设置一起交付，先核对[导出范围](theme_studio_commands.md#delivery)。
+
+手动制作时，建议通过工作室导出完整包，让应用补齐传统主题参数、布局和媒体引用。只把外观 JSON 改扩展名为 `.oktheme`，或只压缩工作室清单和 JS，无法得到完整主题包。应用内部脚本资源 ZIP 也不是对外分享格式。
 
 完整主题导入按完整替换应用：没有 `script` 的完整包会移除目标原有脚本外观。工作室“导入工程”则只读取脚本部分，不应用包中的传统参数。导入失败和取消会清理暂存文件，确认应用后由应用管理私有资源引用。
 
@@ -746,28 +748,18 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 | Android 12 相关错误 | 当前设备不支持非零图层 blur；制作兼容主题时使用 `blur: 0` |
 | 结果过大、层数或像素超限 | 减少生成图层、缩小素材、复用 ID；分别检查执行结果和静态清单预算 |
 | 超时或内存错误 | 缩短模块初始化与 render 的计算，减少临时对象，避免递归或无界循环 |
-| 源码同步通过但导出失败 | 检查两种模式求值、资源实际解析、完整清单 8 层深度、名称 80 字符和整包限制 |
+| 源码同步通过但导出失败 | 检查两种模式求值、资源实际解析、完整根清单最多 17 层、脚本工程最多 16 层、名称 80 字符和整包限制 |
 | 保存后角色未改变 | 区分保存工程草稿、应用角色草稿、主题页保存三个步骤 |
 
 排查时先用默认 JS 返回 `context.appearance`，确认静态配置和资源，再逐段加入计算。应用显示的脚本错误和日志包含具体失败原因；脚本异常不会改写已持久保存的主题参数。
 
-<a id="sources"></a>
-## 核对依据与验证边界
+<a id="review"></a>
+## 交付前自查
 
-本手册与入门文件做字段覆盖、JSON 解析与约束静态核对、JS 语法检查和相对链接检查。这些检查不能代替 Kotlin 编译、QuickJS 求值、Android 素材加载、主题导入或界面观感验证。原生交互全量操作及可填写结果见 [主题回归记录](verification-current.md)。
-
-<details><summary>源码核对入口</summary>
-
-- [工程与上下文模型](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/theme/script/ThemeScriptDefinition.kt)、[外观、区域、图层、留白与坐标](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/theme/script/ThemeScriptAppearance.kt)
-- [配色、字体、形状与图标](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/theme/script/ThemeAppearanceStyle.kt)、[模式、状态、工程信息与路径](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/theme/script/ThemeStudioMetadata.kt)
-- [字段校验和容量限制](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/theme/script/ThemeScriptContract.kt)、[资源格式与 SVG 限制](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/resources/theme/ThemeScriptBundleStore.kt)
-- [JS 执行器](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/theme/script/ThemeScriptResolver.kt)、[上下文和求值触发](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/theme/script/ThemeScriptHost.kt)
-- [图层绘制](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/theme/script/ThemeScriptDecoration.kt)、[排版和图标消费](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/theme/script/ThemeAppearanceRuntime.kt)、[资源加载与实物校验](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/theme/script/ThemeScriptAssets.kt)
-- [工作室状态与源码同步](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/features/management/settings/screens/theme/studio/ThemeStudioState.kt)、[编辑能力目录](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/features/management/settings/screens/theme/studio/ThemeStudioCatalog.kt)
-- [完整分享清单](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/themesharing/ThemeTransferSchema.kt)、[归档规则](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/themesharing/ThemeArchive.kt)
-
-</details>
-
+- **只改了指定位置吗？** 对比修改前后的目标，尤其是另一种明暗模式和未指定的消息一侧。手改值被脚本改回时，用[对比最终值](theme_collaboration.md#example)的方法定位。
+- **日常内容还看得清吗？** 试一条短消息和一条带链接或代码的长消息，查看文字、头像、气泡边缘和输入提示。输入栏聚焦、按钮禁用时也要能分辨状态。
+- **资源齐全吗？** 核对真实素材、字体缺字和深浅色对比。分享前检查原件授权与个人媒体，确认接收方需要的是工程、完整主题还是参数码。
+- **交付到了哪里？** 草稿、预览、角色生效和导出文件是四种不同结果。要检查重导时，先保存手上的工程，再用工作室“导入工程”打开导出副本，避免用完整主题导入覆盖现有角色。
 
 ## 独立动作按钮容器
 
