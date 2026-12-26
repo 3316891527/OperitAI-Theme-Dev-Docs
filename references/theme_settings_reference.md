@@ -1,6 +1,6 @@
 # 主题设置只读参数目录
 
-本目录与 [制作手册](theme_authoring_guide.md) 配套，按 `dev@0a7e31d849375f6620f26798824be1e030e3094b` 的主题快照、默认值、玻璃参数与分享白名单核对。它列出当前主题设置中可供脚本读取的已知键，不给 JS 增加写配置能力。
+本页列出 `render(context)` 可以读取的主题设置。执行 `inspect` 并指定 `topic: "settings"` 时只返回键名和类型，不披露当前值。要调整外观，查[制作手册](theme_authoring_guide.md)；不能通过主题 JS 写入这些设置。
 
 `context.settings` 分为 `strings/booleans/ints/floats` 四张递归冻结的映射。下面的键写在对应映射中读取，例如 `context.settings.strings.input_style`；不要把这些键直接加进 `theme.json`。改变这些选项使用原主题页，脚本只根据它们计算并返回 Appearance。
 
@@ -28,7 +28,12 @@
 | `system_font_name` | `"default"` | `default/serif/sans-serif/monospace/cursive` | 原主题全局系统字体 |
 | `theme_mode` | `"light"` | `light/dark` | 手动主题模式；跟随系统时应读取 context.mode 判断实际模式 |
 
+<a id="bubble-sides"></a>
 ## booleans：原主题开关
+
+头像与宽气泡可以分别按用户和助手设置。新脚本按消息一侧读取独立开关，例如 `context.settings.booleans.bubble_ai_show_avatar`。不能根据头像推断宽度，也不能用原来的总开关判断单侧状态。
+
+旧包只带总开关时，导入会用它补齐缺少的一侧，已有的独立值优先。脚本仍可读取两个旧键，只有双方都开启对应选项时该兼容值才为真。[入门包清单](starter-package-manifest.json)保留了原始写法；制作新完整包时使用分侧键。
 
 全部为布尔值。显示名称、统计等开关可以作为外观条件读取，但 JS 不因此得到这些名称或统计的实际内容。玻璃区域独立参数开关关闭时，原生玻璃效果读取全局参数；脚本映射中仍可存在各区域的数值。
 
@@ -40,12 +45,16 @@
 | `bubble_ai_use_custom_font` | `false` | 启用助手消息自定义字体 |
 | `bubble_ai_use_image` | `false` | 助手使用原有图片气泡 |
 | `bubble_rounded_corners_enabled` | `true` | 发送方 Bubble 圆角开关 |
-| `bubble_show_avatar` | `true` | 显示消息头像 |
+| `bubble_user_show_avatar` | `true` | 显示用户气泡头像，不影响用户名或气泡宽度 |
+| `bubble_ai_show_avatar` | `true` | 显示助手气泡头像，含 Waifu 的气泡布局，不影响角色名或思考入口 |
+| `bubble_show_avatar` | `true` | 旧脚本的兼容读取值，仅用户和助手都开启头像时为真 |
 | `bubble_user_bubble_liquid_glass` | `false` | Bubble 发送方液态玻璃 |
 | `bubble_user_bubble_water_glass` | `false` | Bubble 发送方水玻璃 |
 | `bubble_user_use_custom_font` | `false` | 启用发送方消息自定义字体 |
 | `bubble_user_use_image` | `false` | 发送方使用原有图片气泡 |
-| `bubble_wide_layout_enabled` | `false` | 启用 Bubble 宽布局 |
+| `bubble_user_wide_layout_enabled` | `false` | 用户气泡可在头像下方使用整行宽度，短句按内容收窄 |
+| `bubble_ai_wide_layout_enabled` | `false` | 助手气泡可在头像下方使用整行宽度，短句按内容收窄 |
+| `bubble_wide_layout_enabled` | `false` | 旧脚本的兼容读取值，仅双方均开启时为真 |
 | `chat_header_overlay_mode` | `false` | 聊天标题覆盖模式 |
 | `chat_header_transparent` | `false` | 原聊天标题透明背景选择 |
 | `chat_input_floating` | `false` | 输入容器悬浮 |
@@ -230,18 +239,3 @@ function argbIntToColor(value) {
 | `global_text_line_height_multiplier` | `1` | `0.8..2` | 既有全局文字行高倍数 |
 | `global_text_letter_spacing` | `0` | `-1..8` | 既有全局字间距，sp |
 | `ai_markdown_paragraph_spacing` | `12` | `0..48` | 助手 Markdown 段落间距，dp |
-
-## 核对入口
-
-目录已按当前白名单逐键核对，不表示这些值都能由 JS 修改，也不表示每个开关都会增加原生外观接入范围。
-
-<details><summary>参数与默认值源码</summary>
-
-- [主题快照与默认值](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/preferences/ThemePreferenceSnapshot.kt)
-- [玻璃默认值](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/preferences/glass/GlassThemePreferences.kt)、[区域参数](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/preferences/glass/GlassRegion.kt)
-- [透明度解释](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/preferences/transparency/ThemeTransparencyPreferences.kt)
-- [分享字段、枚举与数值范围](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/themesharing/ThemeTransferSchema.kt)
-- [布局模型与范围](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/data/preferences/layout/ChatLayoutSettings.kt)
-- [上下文过滤](https://github.com/3316891527/Operit/blob/c1a092ef4173200d1574bc1ea23da9bec70312d1/app/src/main/java/com/ai/assistance/operit/ui/theme/script/ThemeScriptHost.kt)
-
-</details>

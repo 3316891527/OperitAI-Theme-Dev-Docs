@@ -1,6 +1,6 @@
 # 角色主题的原生外观接口
 
-当前能力总览与后续接口建议见[能力与接口索引](theme_capabilities.md)。从零制作与查完整字段，请读 [JSON 与 JavaScript 制作手册](theme_authoring_guide.md)、[只读设置参数目录](theme_settings_reference.md) 和 [无外部素材入门工程](starter/README.md)。本页保留协议概览。
+外观目标和限制见[能力与接口索引](theme_capabilities.md)。从零制作与查完整字段，请读 [JSON 与 JavaScript 制作手册](theme_authoring_guide.md)、[只读设置参数目录](theme_settings_reference.md) 和 [无外部素材入门工程](starter/README.md)。通过助手协作、查看原生对比图或交接草稿，请读[协作开发](theme_collaboration.md)。
 
 `.oktheme` 同时携带原有主题参数、声明式外观、JavaScript 和绘图素材。主题属于角色卡或角色组，沿用草稿、预览、保存、放弃和重置；Android Compose 绘制原生界面，独立 QuickJS 实例计算外观数据。
 
@@ -210,14 +210,11 @@ Markdown 选择器在 `aiMessage` 的可见文字上匹配。`{ markdown: "empha
 
 完整包按完整替换语义应用，没有 `script` 就移除目标原有自定义外观。导入预览只使用缓存；确认后写私有资源束，再将引用保存到目标角色。取消和失败清理暂存，复制角色及应用到全部角色继续使用现有引用规则，最后一个持久引用移除后清理共享资源。
 
-## 验证入口
+## 编辑后检查
 
-JVM 用例覆盖格式与机器 schema、旧文件/链接兼容、模式/状态继承、字体声明与图像类型约束、部件页签能力、目录边界、资源归档与引用清理，由 `Android Tests` 工作流执行。`ThemeScriptAndroidTest` 另含模板、原生求值、冻结上下文、执行预算和 SVG 用例，需要 Android 条件；独立 Android Tests 工作流运行 JVM 回归；PR Check 按改动范围编译仪器代码，不执行设备用例。
+先确认脚本入口可以同步，再检查实际 `render` 输出、浅深两种外观和资源。检验作品可参考[交付前自查](theme_authoring_guide.md#review)。协作时用 [`validate`、`resolve` 和 `preview`](theme_studio_commands.md#preview) 分别查看校验结果、实际值和原生样例。
 
-手机操作先读 [16 场景验收指南](acceptance-current.md)。完整操作与可填写结果见 [主题回归记录](verification-current.md)。实现和静态核对不等于 Android 界面验证通过。
-
-当前聊天控件行与工作室共用展示入口，图标槽包含 `appBar.menu`、`appBar.floating` 和 `appBar.workspace`。重构前的 `appBar.history` 已从此开发协议移除；开发工程请更新对应绑定。
-
+旧工程中的 `appBar.history` 不再是可用图标槽。按实际入口选择 `appBar.menu`、`appBar.floating` 或 `appBar.workspace`。
 
 ## 独立动作按钮容器
 
