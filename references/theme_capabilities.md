@@ -6,26 +6,29 @@
 
 | 目标或能力 | 现有范围 | 制作入口 |
 | --- | --- | --- |
-| 通用区域 | 23 个，含背景、消息、输入、系统状态栏和三个聊天弹起菜单 | `surfaces`，见[区域字段](theme_authoring_guide.md#surfaces) |
+| 通用区域 | 24 个，含背景、消息、输入、系统状态栏和三个聊天弹起菜单 | `surfaces`，见[区域字段](theme_authoring_guide.md#surfaces) |
 | 独立动作按钮 | 12 个，每个容器分别设置形状、颜色、图层及状态 | `surfaces["composer.send"]` 等，图像仍由 `icons` 管理 |
 | 页面背景 | 64 个稳定页面目标，不携带会话 ID 或路由参数 | `surfaces["page.packages"]` 等，见[完整目标列表](theme_foundation_extensions.md) |
-| 图标素材 | 13 个槽位，保留原有按钮业务和无障碍语义 | `icons` |
+| 图标素材 | 14 个槽位，保留原有按钮业务和无障碍语义 | `icons` |
 | 配色 | 36 个原生 Material token，可分别配置浅深 | `palette.light/dark` |
 | 文字样式 | 全局、区域以及 15 个文字角色和 9 个语义位置 | `typography`、`surfaces[id].textStyle`、`textStyles[id]` |
 | 文字轮廓 | 独立颜色与 0–8 dp 宽度；0 关闭，省略继承 | `stroke`，与部件边框分开 |
 | 渐变 | 线性和径向，2–16 个停点；部件填充与绘图层 | `fillGradient`、`gradient`，与同位置纯色互斥 |
 | 图层 | 矩形、椭圆、线、图片、九宫格；前后景和原生状态条件 | `layers`，所有区域合计最多 128 层 |
 | 原生反馈 | 按下等状态的过渡及涟漪配置，保持原点击处理 | `transition`、`ripple`，仅交互部件 |
+| 文件附件 | 发送前后共用卡片；源码可限制文件名宽度、替换文件图标 | [composer.attachment.chip 与文件图标](theme_authoring_guide.md#composer-attachments) |
+| 菜单按钮 | 添加附件和输入设置可分别调节旋转、光圈和选中颜色 | [menuIndicator 与 states.selected](theme_authoring_guide.md#menu-indicator) |
 | 聊天弹起菜单 | 附件、模型、聊天设置分别定制，整体位置可向上、下、左调整 | `popupOffset`，各方向 0–256 dp |
 | 输入提示 | 自定义占位文字、空字符串隐藏或恢复默认 | `surfaces.input.placeholder` |
 | 模糊 | 单图层 0–8 dp，全局或页面背景整体 0–30 dp | 非零要求 Android 12/API 31 以上 |
 | 素材 | PNG、JPEG、GIF、WebP、静态 SVG、TTF、OTF，共 96 个资源 ID；GIF 用于图标和普通图层，不用于九宫格 | 工作室“资源”；素材、源码与清单分别受预算限制 |
 
-`surfaces` 提供 99 个可编辑标识，但它们有不同用途；页面背景只提供背景外观，图标槽只替换图像。不能将这些数量理解为任意创建 99 类业务控件。每个接入位置实际消费的字段见手册。
+`surfaces` 提供 100 个可编辑标识，但它们有不同用途；页面背景只提供背景外观，图标槽只替换图像。这些标识不创建业务控件。每个接入位置实际消费的字段见手册。
 
 ## 从效果找到文件
 
 - 配色、消息形状和已有设置读取：先用[入门工程](starter/README.md)
+- 文件卡片与菜单联动：[composer.js](composer.js)；[比较 JS 强制覆盖、设计页优先和动态计算](theme_authoring_guide.md#render-priority)
 - 页面渐变与独立文字目标：[foundation.js](foundation.js)
 - 原生过渡与涟漪：[interaction.ts](interaction.ts)，在外部编译成 CommonJS JS
 - 渐变、独立发送按钮、占位文字和文字目标组合：[capabilities.js](capabilities.js)，可以直接作为 JS 入口导入

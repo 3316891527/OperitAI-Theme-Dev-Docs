@@ -1,6 +1,6 @@
 ---
 name: Operit_Theme_DEV
-description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）。支持在主题工作室与用户协作开发，用 operit_editor 编辑私有工程、管理素材、对比明暗预览，并按授权交付。涵盖 JSON、QuickJS、文字装饰和响应式布局。
+description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）。支持在主题工作室与用户协作开发，用 operit_editor 编辑私有工程、管理素材、对比明暗预览，并按授权交付。涵盖文件附件、菜单展开效果、JSON 与 QuickJS 优先权、文字装饰和响应式布局。
 ---
 
 # Operit 主题制作
@@ -14,6 +14,12 @@ description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）
 3. **读后再改。** 记录目标、`project_id` 和 `revision`。先查实际入口、相关字段和模式覆盖，再做小范围 `source_patch`。写入使用读到的 `expected_revision` 和本次独立的 `request_id`。保留无关设置、素材和用户手改。冲突时读回并对比，不强行覆盖。
 4. **用结果解释变化。** 检查 `pending_files`、`valid` 和 `diagnostics`。用 `validate` 的 `full` 检查明暗两种模式；外观未生效时用 `resolve` 区分模式覆盖和 JS 改写。能取景时用 `preview` 比较修改前后。只发给聊天的图片不表示模型看到了；未实际看到画面就不评价观感。
 5. **按用户要求停在正确位置。** “先看看”只做私有副本和预览。保存到工作室、暂存到角色编辑页、正式应用、导出和撤回是不同操作。写回前核对最新绑定、未保存编辑与授权；只在用户明确要求时执行对应操作。交付说明改了什么、改到哪里、是否生效及还没验证什么。保留继续编辑所需的工程和版本信息。
+
+## 修改外观时先分清对象
+
+- **先确认谁决定最终值。** 设计页和 `theme.json` 修改同一份基础外观。当前模式按部件整体覆盖公共值，再把只读快照交给 JS。`render` 的返回值不与编辑器结果深合并，也不写回 JSON。冻结只限本次输入，换配置或窗口后会重新计算，不是最后点的操作获胜。
+- **按意图分配字段。** 固定效果把字段写在对象展开之后；允许用户继续调节时，用 `已有值 ?? 默认值` 保留 `0`；增加动态能力只改计算字段，逐层保留其他外观、图层和状态。用 `resolve` 对比 `base → mode_input → resolved`。见[同一张卡片的三种写法](references/theme_authoring_guide.md#render-priority)。
+- **附件与菜单分开改。** `surfaces["composer.attachment.chip"]` 管发送前后的普通文件，`icons["composer.attachment.chip.file"]` 只换文件图标。`composer.attachment` 和 `composer.settings` 的 `menuIndicator` 管旋转与光圈，`states.selected` 管展开颜色；`attachmentMenu` 和 `chatSettingsMenu` 管面板。不要给过期提示、删除图标或文件类型编造接口。见[字段与范围](references/theme_authoring_guide.md#composer-attachments)、[可导入的联动脚本](references/composer.js)。
 
 ## 手动制作与查阅
 

@@ -18,6 +18,8 @@
 ## 03 · 字段与能力
 
 - [能力索引](references/theme_capabilities.md) · [机器可读清单](references/capabilities.json)
+- [普通文件卡片与文件图标](references/theme_authoring_guide.md#composer-attachments) · [附件与聊天设置按钮](references/theme_authoring_guide.md#menu-indicator)
+- [谁决定最终外观](references/theme_authoring_guide.md#render-priority) · [对比公共值、模式值和脚本结果](references/theme_collaboration.md#resolve-appearance)
 - [设置键名、默认值和范围](references/theme_settings_reference.md)
 - [渐变、页面背景与文字样式](references/theme_foundation_extensions.md)
 - [只读窗口参数](references/theme_viewport.md) · [主题脚本 API](references/theme_script_api.md)
@@ -31,6 +33,7 @@
 | [minimal.ts](references/minimal.ts) | 从已有外观开始修改 |
 | [interaction.ts](references/interaction.ts) | 状态过渡与涟漪 |
 | [foundation.js](references/foundation.js) | 渐变与文字 |
+| [composer.js](references/composer.js) | 保留手选形状，按窗口计算文件名宽度，按图标绑定调节菜单反馈 |
 | [viewport.js](references/viewport.js) | 适配窗口与字体缩放 |
 | [capabilities.js](references/capabilities.js) | 多项能力组合 |
 | [message-text-decorators.js](references/message-text-decorators.js) | 正则与 Markdown 文字装饰 |

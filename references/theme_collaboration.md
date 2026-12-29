@@ -77,6 +77,7 @@
 
 第一项核对形状，第二项只改半径，原有边框和留白保留。定位失败时不要整段覆盖。用真实回执更新 R1；若 `changed: false`，不要假定已经产生了新版本。检查 `source_state` 和 `pending_files`，有未同步文本时先修复。
 
+<a id="resolve-appearance"></a>
 ### 4. 确认改到了哪里
 
 ```json
@@ -94,6 +95,10 @@
 ```
 
 `base` 是公共值，`mode_input` 是套用明暗覆盖后交给脚本的值，`resolved` 是脚本最终返回值。若依次是 `8 → 24 → 24`，检查深色区域覆盖；若是 `8 → 8 → 24`，检查入口脚本。若三者都是 `8`，再核对实际目标、形状类型和预览环境。不要把 `absent` 标明的缺失字段当成数值 0。
+
+对文件卡片，把同一条 `resolve` 命令内的 `path` 改为 `["surfaces","composer.attachment.chip","shape","type"]`。带点的部件 ID 是一个路径段。若 `mode_input` 是 `rounded`，`resolved` 是 `cut`，不要反复写 JSON；查看入口脚本，按用户意图选择[固定切角、保留手选形状或只调宽度](theme_authoring_guide.md#render-priority)。
+
+查加号角度用 `["surfaces","composer.attachment","menuIndicator","rotationDegrees"]`。没有声明角度不等于明确设了 `0`：原生加号默认转 45°。若三层都没有此路径，`resolve` 会报告 `UNKNOWN_FIELD`。先核对键名，再缩短到上一级对象检查。`changed_by_script` 比较的是当前路径下的值，值相同并不能证明脚本没有写这个字段。`resolve` 展示外观数据，不能代替展开菜单查看原生交互。若要改弹出面板位置，查 `["surfaces","attachmentMenu","popupOffset"]`，不要改按钮。
 
 ### 5. 让用户看前后对比，然后停下
 

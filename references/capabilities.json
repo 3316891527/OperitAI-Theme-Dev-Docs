@@ -14,6 +14,7 @@
     "button",
     "iconButton",
     "input",
+    "composer.attachment.chip",
     "settingsCard",
     "dialog",
     "sheet",
@@ -118,7 +119,8 @@
     "appBar.menu",
     "appBar.workspace",
     "appBar.floating",
-    "navigation.item"
+    "navigation.item",
+    "composer.attachment.chip.file"
   ],
   "colorTokens": [
     "primary",

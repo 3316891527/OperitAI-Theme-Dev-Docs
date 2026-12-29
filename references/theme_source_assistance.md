@@ -45,6 +45,7 @@ render 返回对象不合法时，会显示 assets/main.js → render(context) �
 
 - 对象键位置列出模型字段，已有字段不会再次推荐；键名输入一部分时按前缀筛选
 - surfaces、icons、textStyles、modes、states 和色板列出当前安装包接受的目标或键
+- `chip` 只在 `composer.attachment.chip` 下推荐，`menuIndicator` 只在 `composer.attachment` 和 `composer.settings` 下推荐。替换文件图标用 `icons["composer.attachment.chip.file"]`，不是 `surfaces`。见[文件附件与菜单展开](theme_authoring_guide.md#composer-attachments)。
 - 枚举值列出形状、图层类型、图片缩放与采样等合法选项
 - 图片字段只推荐工程已导入的图片 ID，字体列出系统字体与 asset:字体ID
 

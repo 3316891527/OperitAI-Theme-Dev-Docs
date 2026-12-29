@@ -15,7 +15,7 @@
 <a id="capabilities"></a>
 ## 能制作什么
 
-当前接口包含 23 个通用原生区域、12 个独立动作按钮容器、64 个页面背景目标、13 个图标槽位、36 个 Material 配色 token 与 24 个独立文字目标，并支持全局与局部排版、渐变、交互效果和前后景装饰层。适合制作统一配色、纸张纹理、像素九宫格消息框、自定义输入按钮图像、字体主题、浅深两套外观，以及按钮按下或导航选中时的装饰。
+当前接口包含 24 个通用原生区域、12 个独立动作按钮容器、64 个页面背景目标、14 个图标槽位、36 个 Material 配色 token 与 24 个独立文字目标，并支持全局与局部排版、渐变、交互效果和前后景装饰层。适合制作统一配色、纸张纹理、像素九宫格消息框、自定义输入按钮图像、字体主题、浅深两套外观，以及按钮按下或导航选中时的装饰。
 
 JSON 保存静态外观；JS 根据当前浅深模式、原生配色和已有主题设置计算最终外观。例如，用一个函数给多个区域生成同款边框，根据 `input_style` 调整输入容器最小高度，或者按模式生成点阵背景。
 
@@ -147,8 +147,8 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `apiVersion` | 整数，必填 | 无 | 必须为 `1` |
-| `surfaces` | 区域 ID 到 `Surface` 的对象 | `{}` | 23 个通用区域、12 个独立动作按钮与 64 个页面背景，共 99 个可编辑 ID |
-| `icons` | 图标 ID 到 `IconAsset` 的对象 | `{}` | 只接受下文的 13 个槽位 |
+| `surfaces` | 区域 ID 到 `Surface` 的对象 | `{}` | 24 个通用区域、12 个独立动作按钮与 64 个页面背景，共 100 个可编辑 ID |
+| `icons` | 图标 ID 到 `IconAsset` 的对象 | `{}` | 只接受下文的 14 个槽位 |
 | `palette` | `Palette` | 浅深两个空映射 | 部分覆盖 Material 色板 |
 | `typography` | `Typography` | 默认排版 | 全局排版 |
 | `textStyles` | 文字目标到 `Typography` 的对象 | `{}` | 15 个文字角色与 9 个语义位置 |
@@ -159,7 +159,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 <a id="surfaces"></a>
 ## 原生区域与扩展目标
 
-下表列出 23 个通用区域。另有 12 个与图标同名的动作按钮容器，以及 64 个 `page.*` 背景目标。完整列表与使用示例见[能力与接口索引](theme_capabilities.md)和[渐变、页面与文字扩展](theme_foundation_extensions.md)。
+下表列出 24 个通用区域。另有 12 个与图标同名的动作按钮容器，以及 64 个 `page.*` 背景目标。完整列表与使用示例见[能力与接口索引](theme_capabilities.md)和[渐变、页面与文字扩展](theme_foundation_extensions.md)。
 
 同一个区域 ID 可影响多个已接入的位置，不能按 CSS 选择器指定某一条消息或某一个业务按钮。区域对象通过校验，不代表每个消费位置都会使用其所有字段。
 
@@ -178,6 +178,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | `button` | 已适配的 Material3 常用按钮 | 填充、描边、文字、色调按钮共用；支持原生按下、聚焦、禁用状态 |
 | `iconButton` | 已适配的常用图标按钮 | 按钮容器形状、颜色、装饰和状态；按钮图像由 `icons` 单独绑定 |
 | `input` | Classic/Agent 的实际文本输入区域 | 填色、形状、描边、留白与排版接入真实外框，正文和占位文字读取区域内容色；其他业务表单不自动接入 |
+| `composer.attachment.chip` | 输入区和已发送的普通文件 | [卡片和文件图标](#composer-attachments)；形状、填色、描边、留白、最小高度、排版和常驻背景图层 |
 | `settingsCard` | 设置首页卡片、主题工作台卡片 | 容器填色、形状与单个原生边框；主题工作台标题和说明使用区域文字样式 |
 | `dialog` | 已适配的常用 AlertDialog | 容器、排版、颜色、阴影、装饰；自定义内容保留原有内部布局 |
 | `sheet` | 消息复制底部面板 | 容器形状、颜色及装饰；其他业务底部面板不自动接入 |
@@ -221,6 +222,8 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | 字段 | 类型 | 默认值 | 合法范围与效果 |
 | --- | --- | --- | --- |
 | `padding` | `Insets` | 四边 0 | 每边 `0..48 dp`，叠加到原有内容内距；背景仅允许全 0 |
+| `chip` | `AttachmentChipStyle` 或 `null` | `null` | 仅文件卡片的 `labelMaxWidth`，48–240 dp，默认 80 dp；见[文件附件](#composer-attachments) |
+| `menuIndicator` | `MenuIndicator` 或 `null` | `null` | 仅添加附件与输入设置按钮的 `rotationDegrees` 和 `ring`；见[菜单展开](#menu-indicator) |
 | `popupOffset` | `PopupOffset` | 三方向 0 | 仅三个聊天弹起菜单可设非零值，移动整个容器及命中区域 |
 | `layers` | `Layer` 数组 | `[]` | 按数组顺序绘制装饰；所有区域合计最多 128 层 |
 | `shape` | `Shape` 或 `null` | `null` | 原生形状覆盖；装饰也受指定形状裁切 |
@@ -272,7 +275,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | 字段 | 类型与默认值 | 规则 |
 | --- | --- | --- |
 | `type` | 字符串，`"rounded"` | `rounded` 圆角、`cut` 切角、`circle` 圆形/胶囊形 |
-| `radius` | 数值，`16` | `0..128 dp`；用于圆角和切角，`circle` 由原生形状决定 |
+| `radius` | 数值，`16` | `0..128 dp`；用于圆角和切角，`circle` 由原生形状决定；文件卡片不允许 `circle` |
 
 `shape` 整体省略会保留原形状，写 `"shape": {}` 则明确采用圆角 16。`circle` 放在长方形容器上通常形成胶囊外形，不能据此改变容器宽高。
 
@@ -335,6 +338,85 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 
 `family: null` 保留已有字体，`family: "default"` 明确选择默认字体。`asset:bodyFont` 必须引用 `assets` 中已声明、已导入的 TTF/OTF 素材 ID。当前没有单独声明字体字重文件组、字体可变轴或 CSS `@font-face` 的接口。
 
+<a id="composer-attachments"></a>
+## 文件附件与菜单展开
+
+要让加号不转，改**按钮**；要把弹出的面板往上移，改**菜单**；要换文件名前的小图案，改**文件图标**。键名里的点是标识的一部分：写 `surfaces["composer.attachment.chip"]`，不是逐层访问 `surfaces.composer.attachment.chip`。
+
+| 要改的对象 | 写入位置 | 工作室入口或生效位置 |
+| --- | --- | --- |
+| 普通文件卡片 | `surfaces["composer.attachment.chip"]` | 输入区 → 文件附件；已发送的文件也使用同一目标 |
+| 文件名前的图标 | `icons["composer.attachment.chip.file"]` | 源码绑定，不是动作按钮 |
+| 添加附件按钮 | `surfaces["composer.attachment"]` | 按钮 → 添加附件；经典与 Agent 输入区 |
+| 输入设置按钮 | `surfaces["composer.settings"]` | 按钮 → 输入设置；Agent 输入区 |
+| 附件面板、聊天设置面板 | `surfaces.attachmentMenu`、`surfaces.chatSettingsMenu` | 弹窗与面板；不改变触发按钮 |
+
+两个按钮的图像写入 `icons` 下的同名键。`modelMenu` 是模型选择面板，`menu` 是消息操作菜单，都不是聊天设置面板。`attachmentMenu` 不接管经典网格附件面板。
+
+### 卡片、文件图标与发送后的行为
+
+在“输入区 → 文件附件”用长短两个文件名检查外观和图层。圆角用 `rounded`，直角用 `rounded` 配 `radius: 0`，切角用 `cut`。不支持 `circle`、按钮状态、`transition` 或 `ripple`。卡片可设填色或渐变、描边、排版、透明度、最小高度和留白。`padding` 叠加到原生内距上。
+
+- `chip.labelMaxWidth` 只限制文件名，范围 48–240 dp，主题卡片默认 80 dp。单行过长省略，不截断原文件名，也不限制整张卡片宽度。
+- 图层只允许常驻背景，即 `placement: "background"`、`state: "always"`。用 `image` 放图片或静态 SVG，用 `nineSlice` 放可拉伸的位图边框。素材作底会去掉原生填充和描边，显式设定的主题填充和描边仍会绘制。
+- 输入区保留移除按钮；发送后 Bubble 与 Cursor 消息沿用当前主题，去掉移除按钮，保留原有点击预览。换主题也会影响已有消息，不会改写聊天记录。多份文件放不下时换行。
+- 只换文件图标时，已发送标签保留原生配色和文件名宽度。图片组、录音播放器、工作区与屏幕内容标记、宿主的失效提示不使用这张卡片。不要为卡片写 `states.expired`，也不要给移除按钮另造图标键。
+
+先在“资源”里导入图像，确认工程中的素材 ID，例如 `stamp`。将下面的 `icons` 项与 `theme.json` 中已有的图标绑定合并，不要把磁盘路径或文件名当成素材 ID：
+
+```json
+{
+  "icons": {
+    "composer.attachment.chip.file": { "asset": "stamp", "size": 16, "useContentTint": true }
+  }
+}
+```
+
+这是一个共用图标槽，不能按扩展名分别绑定。脚本拿不到真实附件的文件名、类型、路径或内容。保留素材原色时省略 `tintColor` 并将 `useContentTint` 设为 `false`；固定 `tintColor` 比跟随内容色优先。
+
+<a id="menu-indicator"></a>
+### 展开时的旋转、光圈与颜色
+
+在“按钮 → 添加附件 / 输入设置 → 外观 → 菜单展开效果”调角度和光圈开关。工作室能预览展开造型；要检查实际开合与点击，请在对应的聊天输入风格中操作。把 `menuIndicator` 写在**按钮的 Surface** 上，与 `states` 同级，不写在 `icons`、弹起菜单或 `states.selected` 内。
+
+| 字段 | 含义 |
+| --- | --- |
+| `menuIndicator.rotationDegrees` | −180 到 180 度。正数顺时针，负数逆时针，`0` 不转。省略或设为 `null` 时，添加附件为 45°，输入设置为 0°。 |
+| `menuIndicator.ring` | 省略时沿用原生光圈和主题描边规则。提供对象时必须写 `width`，范围 0–4 dp。`0` 只关光圈，不清除基础描边或按下涟漪。 |
+| `ring.startColor`、`ring.endColor` | 都省略时使用原生主色渐变；只写起点为纯色；两者都有时从左上到右下渐变。不能只写终点。颜色用 `#RRGGBB` 或 `#AARRGGBB`。 |
+| `states.selected` | 菜单展开时的按钮状态，调整 `fillColor`、`contentColor` 等。原色图标或固定着色素材不会自动跟随内容色。 |
+
+正宽的自定义光圈在展开时占用按钮的同一条边框，不和基础描边叠画。想保留基础描边但取消光圈，写 `ring: { width: 0 }`，不要用正宽的透明线代替。`ripple` 管按下涟漪，`transition` 管交互样式过渡，都不控制菜单开合。图标旋转与光圈跟随原生按钮约 170 ms 的开合进度，不需要 JS 逐帧运行。
+
+下面是可独立使用的 `theme.json` 示例。卡片切角，加号不旋转、不显示光圈；设置按钮逆时针转 30°，光圈渐隐。面板分别上移和左移，位置由宿主按窗口边界约束。已有工程只合入需要的字段，避免替换整份 `surfaces`。
+
+```json
+{
+  "apiVersion": 1,
+  "surfaces": {
+    "composer.attachment.chip": {
+      "shape": { "type": "cut", "radius": 6 },
+      "chip": { "labelMaxWidth": 144 },
+      "textStyle": { "weight": 500 }
+    },
+    "composer.attachment": {
+      "menuIndicator": { "rotationDegrees": 0, "ring": { "width": 0 } },
+      "states": { "selected": { "fillColor": "#244690C8" } }
+    },
+    "composer.settings": {
+      "menuIndicator": {
+        "rotationDegrees": -30,
+        "ring": { "width": 1.5, "startColor": "#C067A2E1", "endColor": "#0067A2E1" }
+      }
+    },
+    "attachmentMenu": { "popupOffset": { "up": 12 } },
+    "chatSettingsMenu": { "popupOffset": { "left": 8 } }
+  }
+}
+```
+
+没有单独声明按钮时，它使用 `surfaces.iconButton`。一旦声明独立按钮，即使只写 `menuIndicator`，也不会再自动逐字段继承共享容器。想保留共享样式并按素材自动调节，见[可直接导入的脚本](composer.js)和[配置优先权](#render-priority)。
+
 <a id="modes"></a>
 ## 浅色与深色覆盖
 
@@ -392,12 +474,13 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 状态对象仅覆盖上表五个字段。要在按下时增加纹理或图案，将图层加入该区域的 `layers`，并设置该层 `state: "pressed"`。条件图层按各自可见条件绘制；`always` 层与当前满足的状态层可以叠加，颜色状态优先级不表示只允许画一个状态层。
 
 <a id="icons"></a>
-## 13 个图标槽位
+## 14 个图标槽位
 
 | 图标 ID | 位置与显示条件 |
 | --- | --- |
 | `composer.settings` | Agent 输入设置入口 |
 | `composer.attachment` | 已有附件入口，两种输入风格 |
+| `composer.attachment.chip.file` | 普通文件标签的图标，仅源码绑定；不是按钮容器 |
 | `composer.microphone` | 已有录音入口，两种输入风格 |
 | `composer.send` | 发送入口，两种输入风格 |
 | `composer.stop` | 停止入口，仅当前原生界面处于相应状态时 |
@@ -410,7 +493,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | `appBar.floating` | 顶栏已有悬浮入口 |
 | `navigation.item` | 已接入的所有导航项共用一份替换图像 |
 
-槽位只在对应操作原本出现时绘制，不会通过绑定新增操作。图标替换保留原按钮点击、长按与无障碍说明。
+槽位只在对应按钮、导航项或文件标签出现时绘制，不会通过绑定新增操作。图标替换保留原按钮点击、长按与无障碍说明。
 
 | IconAsset 字段 | 类型 | 默认值 | 规则 |
 | --- | --- | --- | --- |
@@ -581,6 +664,53 @@ SVG 仅允许以下元素：`svg/g/path/rect/circle/ellipse/line/polyline/polygo
 
 窗口环境由宿主测量，先于主题内容确定；普通重组复用结果，尺寸或系统缩放变化后重新求值。工作室小预览与全屏使用同一逻辑画布，显示缩放不改变脚本收到的 dp；主题页内嵌样例使用独立预览窗口。字段、冻结规则、尺寸边界与手机步骤见[只读窗口与显示环境](theme_viewport.md)，可复制入口见 [viewport.js](viewport.js)。
 
+<a id="render-priority"></a>
+### 后选了圆角，为什么预览仍是切角？
+
+假设脚本固定返回切角 6 dp，随后在设计页选了圆角 20 dp。编辑器与 `theme.json` 会保留圆角，但预览和应用到角色后的文件仍是切角。**操作先后不决定谁生效。决定形状的是本次 `render` 返回的对象。** 如果让脚本直接 `return context.appearance`，刚才选的圆角就能显示，无需重新设置。
+
+1. **读基础配置。** 设计页和 `theme.json` 编辑的是同一份工程外观，即脚本清单的 `appearance`。当前明暗模式中同 ID 的部件会整体替换公共部件，不逐字段拼接。比如深色里只写了填色，公共部件的形状就不会一并带入。
+2. **生成只读输入。** `context.appearance` 是模式展开后的快照，`modes` 已清空。运行时在加载模块前递归冻结整个 `context`。可以读取或展开它，不能对它赋值、删除字段或向原数组 `push`。冻结的是本次输入，不是以后所有预览。
+3. **计算最终外观。** `render` 同步返回完整外观。宿主校验结果，按当前模式展开返回值中显式提供的 `modes`，不会再从基础配置补齐遗漏字段，也不把结果写回设计页或 JSON。`message.textDecorators(context)` 收到的仍是同一份输入，不是 `render` 的返回值。
+4. **输入变化再算。** 源码同步、草稿变化、相关主题参数、配色、明暗模式或实际窗口与字号变化都可能触发新求值。宿主合并约 75 ms 内的连续变化，普通界面重绘复用结果。每轮使用新的 QuickJS 实例；不要借模块变量记录上次编辑顺序。应用到角色保存的是工程引用，不是把某次预览固化成 JSON。
+
+#### 同一个文件部件，三种写法
+
+下面的完整 JS 只修改形状。`card.shape ?? 默认值` 表示优先采用已有形状；只有缺少形状或为 `null` 时才用切角。其它字段原样保留。
+
+```js
+module.exports = {
+  apiVersion: 1,
+  render(context) {
+    const base = context.appearance;
+    const id = "composer.attachment.chip";
+    const card = base.surfaces?.[id] ?? {};
+    const next = { ...card, shape: card.shape ?? { type: "cut", radius: 6 } };
+    return { ...base, surfaces: { ...base.surfaces, [id]: next } };
+  }
+};
+```
+
+只替换上面 `const next = …` 这一行即可比较。第三种写法中，窗口宽度小于 400 dp 时上限为 96 dp，其余为 160 dp：
+
+| 目标 | 写法 | 设计页选圆角 20 dp 后 |
+| --- | --- | --- |
+| JS 固定形状 | `const next = { ...card, shape: { type: "cut", radius: 6 } };` | 始终切角 6 dp |
+| 设计页优先 | `const next = { ...card, shape: card.shape ?? { type: "cut", radius: 6 } };` | 圆角 20 dp；清除形状后才用切角 |
+| 只增加动态能力 | `const next = { ...card, chip: { ...card.chip, labelMaxWidth: context.viewport.widthDp < 400 ? 96 : 160 } };` | 仍是圆角 20 dp；只有文件名宽度随窗口变化 |
+
+**展开只复制一层。** 同一对象内后写的同名键覆盖前面的键，这是 JS 表达式内部的顺序，不是用户操作时间。`{ shape: 默认形状, ...card }` 遇到 `shape: null` 会把默认形状盖掉。判断是否缺值用 `??`，不要用 `||` 吞掉 `rotationDegrees: 0`、`ring.width: 0` 或 `opacity: 0`。有些字段已由宿主填入默认值，脚本无法据此判断用户有没有亲手改过。
+
+改 `surfaces`、某个部件、部件的 `states.selected` 时，每层分别展开；追加图层使用新数组。若只改旋转，保留原来的 `menuIndicator.ring`。若只改填色，注意 `fillColor` 与 `fillGradient` 互斥，不能把旧渐变和新纯色同时返回。
+
+#### 试一遍：窗口改变、换图标、恢复默认
+
+在测试副本中通过“导入脚本”载入 [composer.js](composer.js)。它不要求预装素材，也不会合并旧入口脚本；已有自定义逻辑时只移植需要的片段。
+
+- **形状与宽度分开试。** 先不设置形状，再在设计页选择圆角。圆角会保留；文件名上限按可用宽度与系统字号计算，若配置了 `chip.labelMaxWidth` 则不超过这个值。若未配置，示例用 180 dp 作计算上限，不是宿主默认值。分屏改变实际窗口可观察变化，仅缩放工作室画布不一定改变 `viewport`。
+- **只替换加号。** 未配置展开效果时，给添加附件按钮绑定素材，它就停转并关闭光圈；设置按钮不受影响。解除绑定后沿用原设置。若已有显式角度或光圈，脚本优先保留它们。判断的是 `icons[id]` 的绑定，不读取图像内容。
+- **定位覆盖。** 对照公共值、当前模式和脚本返回值。使用协作工具时，按[实测步骤](theme_collaboration.md#resolve-appearance)查看 `base`、`mode_input`、`resolved`。最终值正确却没出现，再检查预览的输入风格、按钮是否展开、素材着色和角色是否已保存。
+
 ### 保留可视化编辑的结果
 
 JS 返回值就是最终外观，运行时不会把它与编辑器结果再做一次深合并。修改已存在的输入容器边框时，可以这样写：
@@ -736,11 +866,13 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 | `Expected module.exports...` | 入口导出 CommonJS 对象；确认不是 TS、ES module 或普通函数 |
 | `synchronous appearance object` | 去掉 `async/Promise`，同步返回外观对象 |
 | 冻结对象赋值失败 | 用展开或新数组创建结果；不修改 context 内任何对象 |
-| 可视化改动没出现 | 检查 JS 是否保留了相应字段，及当前模式是否整部件覆盖公共对象 |
+| 可视化改动没出现 | 按[三层值](theme_collaboration.md#resolve-appearance)区分模式覆盖与脚本改写，再选择[保留策略](#render-priority) |
 | 图层不显示 | 检查区域背景不透明度、Surface/图层 opacity、placement、state、bounds 和素材引用 |
 | 调整描边仍看不到边线 | 确认当前浅深模式、可见描边色和正数 `strokeWidth`；继承色只在已有原生边框的控件上调整宽度。`input` 已接入 Classic/Agent 真实外框，背景不展示描边；线段类型最少画 1 个物理像素 |
 | 看不到原有背景图片 | 检查是否配置了不透明背景区域填色或覆盖整屏的图层 |
-| 按钮图标没替换 | 检查 13 个精确槽位及素材 ID；该操作必须在当前原生入口存在 |
+| 文件图标变了，加号没变 | 文件标签和添加附件按钮是[两个不同的图标槽](#composer-attachments) |
+| 关闭光圈后仍有边线 | 区分按钮本身的 `strokeColor/strokeWidth`、选中状态、边框素材和[展开光圈](#menu-indicator) |
+| 按钮图标没替换 | 检查 14 个精确槽位及素材 ID；该操作必须在当前原生入口存在 |
 | 文字或局部颜色没变化 | 确认消费入口读取该局部字段；检查业务显式样式、原有自定义字体与全局排版叠加 |
 | `undeclared asset` | 先资源导入，再使用真实 ID；不要把路径当 ID，不要把字体当图像 |
 | 九宫格失败 | 使用真实位图，取整后的两侧切片和严格小于图像对应尺寸 |

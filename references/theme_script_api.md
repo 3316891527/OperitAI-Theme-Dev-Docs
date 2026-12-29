@@ -10,7 +10,7 @@
 
 1. 在主题设置中选择角色卡或角色组，打开“基础 → 主题工作室 → 创作主题”。工作室使用原生全屏界面，编辑器外壳跟随当前应用的浅色、深色或系统模式，文字与图标使用配套内容色
 2. 顶部保留“设计／源码／资源”三个工作区。“设计”区使用一条预览工具栏：左侧下拉选择聊天、常用组件、侧栏与顶栏场景，右侧切换浅深模式，并保留全屏与展开／收起。场景和部件选择相互联动。聊天标题位于顶部，消息靠下排列，输入区贴底；小预览满宽等比显示并可上下滚动，选中菜单及已接入的部件后按实际边界定位；全屏完整适配同一场景。预览可收起，没有自由拖拽分隔条。预览模式与编辑器外壳独立，聊天场景可选择经典或智能体，复用正式消息、顶栏、输入与经典设置条；侧栏共用展示布局与历史行，常用组件可打开真实弹窗和面板。预览使用固定数据且点击不触发会话业务，实际内容和窗口尺寸仍会影响画面
-3. 打开部件选择页，通过分组侧栏和搜索选择 23 个通用区域、12 个独立动作按钮、64 个页面背景、13 个图标或全局排版与配色。只有容器提供图层；按钮、图标按钮及导航项提供其实际交互状态。全局字体、全局配色和图标不显示图层或状态页签。全局和区域排版均可设置浅深文字颜色，普通主题页字体窗口编辑同一份全局文字色；颜色跟随角色草稿保存和放弃。形状、字体等属性选项等分整行，最小触控高度 52 dp，较多选项换行展示
+3. 打开部件选择页，通过分组侧栏和搜索选择 24 个通用区域、12 个独立动作按钮、64 个页面背景、可视化图标或全局排版与配色。文件图标槽只在源码中绑定。只有容器提供图层；按钮、图标按钮及导航项提供其实际交互状态。全局字体、全局配色和图标不显示图层或状态页签。全局和区域排版均可设置浅深文字颜色，普通主题页字体窗口编辑同一份全局文字色；颜色跟随角色草稿保存和放弃。形状、字体等属性选项等分整行，最小触控高度 52 dp，较多选项换行展示
 4. 所有颜色入口打开统一选色器，包含饱和度与明度、色相、透明度、ARGB、RGBA、预设颜色和素材图片点按取色。浅色与深色列独立保存。图标只有已绑定素材的模式才能编辑固定着色
 5. “资源”区导入 PNG、JPEG、GIF、WebP、静态 SVG、TTF、OTF；支持网格和列表、搜索、图片/图标/字体分类、嵌套文件夹、重命名与移动。GIF 按源文件帧延时与循环次数播放，支持普通图片图层和图标，不可用作九宫格。素材标识保持不变，路径改动不破坏静态外观绑定；被静态外观引用的资源不能删除，文件夹只能在空目录时删除
 6. “源码”区单独铺满工作区，编辑 `theme.json`、`manifest.json` 和清单指定的 JS 入口。支持行号、查找、JSON 字符串高亮、JavaScript 轻量语法高亮、JSON 格式化及脚本文件导入。源码区使用独立的浅深成对配色，数字、上下文名称、函数、注释和行号不受角色主副色影响。切换工作区或源文件前先校验并同步；解析失败保留未同步文本，不能应用或导出
@@ -47,6 +47,7 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 - `userMessage`、`assistantMessage`：双方 Cursor/Bubble 消息正文、宽度比例、文字样式和原生容器形状；包括现有宽窄布局和图片气泡路径。已有消息分片仍逐片绘制
 - `userAvatar`、`assistantAvatar`：消息头像尺寸、外形和装饰；不修改头像身份数据
 - `composer`：Classic/Agent 输入容器，支持形状、填色、描边、尺寸、留白、图层和字体
+- `composer.attachment.chip`：输入区与 Bubble、Cursor 已发送消息共用的普通文件卡片；支持 `rounded`、`cut`、排版及常驻背景图层。不改变移除、预览、图片、语音或失效提示。
 - `input`：Classic/Agent 真实输入外框的填色、形状、描边、留白与局部排版；其他业务表单与工作室自身表单不自动接入该部件
 - `statusBar`：手机时间、信号和电量所在的系统顶部栏；支持背景填色、渐变、图层及背景透明度，图标只支持跟随主题、深色或浅色。实际内容、字体和尺寸由系统控制，与消息 `status` 独立
 - `appBar`：主顶栏和聊天标题栏；不同入口保留各自的原生结构
@@ -67,8 +68,8 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 - `palette.light/dark`：36 个 Material 颜色 token。包括 primary/secondary/tertiary 的前景与容器、background/surface、surfaceVariant、inverse、error、outline、scrim、surfaceTint，以及 surfaceBright/surfaceDim 和五档 surfaceContainer；完整 token 名称以类型声明为准
 - `textStyles`：15 个文字角色与 9 个语义文字位置的独立样式，支持字重与描边，完整列表见扩展说明
 - `typography`：全局字体类别 `default/sans-serif/serif/monospace/cursive` 或 `asset:<素材标识>` 的 TTF/OTF 字体，字号比例 `scale`、行高倍数 `lineHeight` 、字间距 `letterSpacing` 和可选文字色 `color`；可选 `stroke: { color, width }` 独立控制文字描边，宽度为 `0..8 dp`。区域省略时继承上级，`width: 0` 可单独关闭，不影响气泡边框。
-- `surfaces`：23 个通用区域、12 个独立动作按钮和 64 个页面背景的局部外观，共 99 个可编辑 ID
-- `icons`：原生按钮图像绑定，只替换图像
+- `surfaces`：24 个通用区域、12 个独立动作按钮和 64 个页面背景的局部外观，共 100 个可编辑 ID
+- `icons`：按钮、导航项或文件标签的图像绑定，只替换图像
 - `modes.light/dark`：按模式覆盖 `surfaces/icons/typography/textStyles`。未声明的部件保留公共外观；声明的单个部件以完整局部对象替换公共部件，局部对象中未指定的字段使用模型默认值。模式展开后才传入脚本，脚本返回的模式覆盖也按当前模式展开
 
 共享结构包含以下字段，工作室按实际消费显示控件：背景不展示描边，头像不展示文字样式，固定尺寸部件不展示最小高度，圆形不展示半径。当前能力边界见[区域与工作室属性](theme_authoring_guide.md#surfaces)。原生边框与装饰只绘制一次，描边位于形状内侧。
@@ -79,6 +80,8 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 - `fillColor/contentColor/strokeColor/strokeWidth`：底色、前景色、描边；宽度 `0..16 dp`
 - `elevation/minHeight`：阴影 `0..24 dp` 和最小高度 `0..256 dp`
 - `padding`：`start/top/end/bottom` 各 `0..48 dp`，与原有内容内距叠加；背景必须保持零内距
+- `chip.labelMaxWidth`：仅 `composer.attachment.chip`，48–240 dp，主题卡片默认 80 dp。文件名过长单行省略。见[文件附件](theme_authoring_guide.md#composer-attachments)。
+- `menuIndicator`：仅 `composer.attachment`、`composer.settings`。`rotationDegrees` 为 −180 到 180 度，默认分别 45°、0°；`ring.width` 为 0–4 dp，两项均可用 0 关闭各自效果。起止色、`states.selected` 和面板位置见[菜单展开](theme_authoring_guide.md#menu-indicator)。
 - `popupOffset`：只用于三个聊天弹起菜单，`up/down/left` 各 `0..256 dp`，默认零；纵向按 `down - up` 计算，向左是物理方向，不提供 `right`。偏移移动完整容器及命中区域，按当前窗口和实际菜单尺寸限制范围；内容留白仍使用 `padding`。工作室的上下滑杆与数字输入互斥，归零后解锁另一方向；既有双向数值按净位移编辑
 - `textStyle`：与全局排版同结构的局部排版；字号比例 `0.5..2`，行高倍数 `0.8..2`，字间距 `-2..8 sp`
 - `placeholder`：只用于聊天的 `input` 区域。省略或 `null` 使用原有的普通聊天或工作区提示，空字符串 `""` 明确隐藏提示，其他字符串原样显示。工作室的“输入文本区域 → 外观 → 占位文本”可编辑此值，清空是有效设置，“恢复默认提示”移除自定义文字；沿用浅深色模式、角色草稿和主题导出导入流程
@@ -96,7 +99,7 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 
 ## 按钮素材
 
-`icons` 的键包括 `composer.settings/attachment/microphone/send/stop/fullscreen/queue/expand`、`appBar.back/menu/workspace/floating` 和 `navigation.item`，共 13 个绑定。
+`icons` 的键包括 `composer.settings/attachment/microphone/send/stop/fullscreen/queue/expand`、`appBar.back/menu/workspace/floating`、`navigation.item` 和 `composer.attachment.chip.file`，共 14 个绑定。后两者不是动作按钮。文件图标在源码绑定，并不改变添加附件按钮的图像。
 
 每个值要求 `asset` 引用已声明的素材标识，可设 `size: 8..64 dp`、`opacity: 0..1` 、`useContentTint` 和 `tintColor`。`tintColor` 为固定 ARGB 着色，显式设置时优先；未设置固定色时，`useContentTint: true` 使用原按钮当前前景色，适合单色图标；两者均未设置时保留素材本色。一个通用 `navigation.item` 绑定会统一替换所有导航项图像。
 
@@ -123,6 +126,8 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 这些能力承载主题的外观，页面结构仍由当前 Android 原生布局决定。制作需要原始图片、字体文件及九宫格切片参数；工作室提供最近邻采样，九宫格与普通位图均使用该采样设置。像素图在非整数目标缩放与不同屏幕密度下的排布仍需确认，最近邻不会自动将所有部件尺寸对齐到整数像素。
 
 ## 脚本上下文与执行限制
+
+设计页与 JSON 是脚本的输入，不是输出的补丁。冻结只保护当次输入；输入变化后会重新求值，宿主不会把计算结果回填到设计页。脚本要保留哪些字段，由返回对象决定。见[运行顺序与三种优先权写法](theme_authoring_guide.md#render-priority)。
 
 同步 `render(context)` 返回可序列化外观对象。`context` 及内部对象在模块加载前冻结，包含：
 
