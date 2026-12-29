@@ -28,6 +28,8 @@
 | 对比图片、动图和字体 | [素材与预览](references/theme_collaboration.md#media) · [素材命令](references/theme_studio_commands.md#assets) |
 | 做一套浅色和深色外观 | [配色](references/theme_authoring_guide.md#palette) · [模式覆盖](references/theme_authoring_guide.md#modes) · [静态示例](references/starter/theme.json) |
 | 修改气泡、按钮、图标和渐变 | [区域字段](references/theme_authoring_guide.md#surface-fields) · [页面与文字扩展](references/theme_foundation_extensions.md) |
+| 改文件卡片、替换图标或关闭加号旋转 | [文件附件与菜单](references/theme_authoring_guide.md#composer-attachments) · [旋转与光圈](references/theme_authoring_guide.md#menu-indicator) |
+| 设计页选了圆角，为什么仍显示切角？ | [三种优先权写法](references/theme_authoring_guide.md#render-priority) · [可导入示例](references/composer.js) |
 | 让主题适应屏幕大小 | [只读窗口参数](references/theme_viewport.md) · [示例脚本](references/viewport.js) |
 | 装饰聊天正文 | [文字装饰器](references/theme_script_api.md#聊天正文文字装饰器) · [正则与 Markdown 示例](references/message-text-decorators.js) |
 | 查询支持的目标和参数 | [能力索引](references/theme_capabilities.md) · [设置参考](references/theme_settings_reference.md) · [类型声明](references/oktheme.d.ts) |
@@ -40,6 +42,6 @@
 
 ## 版本与许可
 
-协作命令按 Operit Kong 2.0.0+15 整理。主题脚本使用 `apiVersion: 1`，完整包使用 `schema: 1`。具体能力以当前安装包的「能力查询」和命令帮助为准。
+主题脚本使用 `apiVersion: 1`，完整包使用 `schema: 1`。具体能力以当前安装包的「能力查询」和命令帮助为准。
 
 资料与示例依据 [GNU LGPL v3.0](LICENSE) 分发，另附 [GPL v3 正文](COPYING)。详见[来源与许可](NOTICE.md)。
