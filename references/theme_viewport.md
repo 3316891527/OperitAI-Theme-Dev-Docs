@@ -47,7 +47,7 @@ Object.defineProperty(context.viewport, "density", { value: 1 });
 
 `widthDp`、`heightDp`、`density` 或 `fontScale` 改变后会触发重新求值，仍使用宿主原有的 75 ms 合并变化。过期任务取消后不能把旧尺寸结果写入新会话。同一工程、配色、设置与环境不变时，普通界面重组复用已有结果。
 
-窗口调整期间可能多次重新计算，脚本仍受模块加载和 `render` 各 100 ms、16 MiB 内存及现有资源预算约束。每次计算返回静态外观，不提供逐帧 JS 回调。
+窗口调整期间可能多次重新计算，脚本仍受[各阶段执行与资源预算](theme_authoring_guide.md#limits)约束。`render` 返回外观，消息组件的状态与时钟由宿主更新，不提供逐帧 JS 回调。`context.viewport` 描述窗口；[路径节点的 `viewport`](theme_message_adornments.md#path) 是图形局部坐标系，二者不要混写。
 
 ## 可复制示例
 

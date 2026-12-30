@@ -8,6 +8,8 @@
 
 [只读窗口环境](theme_viewport.md)供响应式外观使用；`context.viewport` 及其字段由运行时冻结，不能赋值、删除或替换。
 
+[消息附加组件](theme_message_adornments.md)介绍怎样在已有气泡和头像旁创建文字和图形。想修改原有气泡查 `surfaces`，想高亮正文查[正文装饰器](theme_script_api.md#聊天正文文字装饰器)。三者是不同入口。
+
 ## 可以直接使用的文件
 
 | 文件 | 用途 |
@@ -18,6 +20,8 @@
 | [interaction.ts](interaction.ts) | 原生状态过渡与涟漪，外部编译为 CommonJS JS |
 | [composer.js](composer.js) | [文件附件与菜单](theme_authoring_guide.md#composer-attachments)，演示[如何保留设计页配置](theme_authoring_guide.md#render-priority) |
 | [viewport.js](viewport.js) | 读取实际可用宽高 dp、宽度分类、density 和系统 fontScale，空输入框显示实测值 |
+| [message-adornments.js](message-adornments.js) | 气泡两侧时间、视觉已读、头像状态与统计 |
+| [message-adornment-layout.js](message-adornment-layout.js) | 星轨：行列嵌套、圆环、渐变线与 SVG 路径 |
 | [message-text-decorators.js](message-text-decorators.js) | 为聊天预览中的引号台词和 Markdown 旁白设置浅深色样式 |
 | [capabilities.js](capabilities.js) | 页面渐变、独立发送按钮、输入提示和语义文字的组合示例 |
 | [oktheme.d.ts](oktheme.d.ts) | 与运行时目标集合对齐的完整类型声明 |

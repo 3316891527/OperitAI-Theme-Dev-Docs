@@ -12,6 +12,9 @@
 | 图标素材 | 14 个槽位，保留原有按钮业务和无障碍语义 | `icons` |
 | 配色 | 36 个原生 Material token，可分别配置浅深 | `palette.light/dark` |
 | 文字样式 | 全局、区域以及 15 个文字角色和 9 个语义位置 | `typography`、`surfaces[id].textStyle`、`textStyles[id]` |
+| 聊天正文装饰 | 宿主匹配已有文字，不新增节点 | [`message.textDecorators(context)`](theme_script_api.md#聊天正文文字装饰器) |
+| 消息附加组件 | 气泡与头像周围的 `text`、`row`、`column`、`shape`，容器内还可用 `spacer` | [JS 入口 `message.adornments(context, msg)`](theme_message_adornments.md) |
+| 延迟展示绑定 | 时间、角色与模型、统计、用户和 AI 活动及视觉回复状态 | [`msg.text` 与只读字段](theme_message_adornments.md#binding) · [状态映射](theme_message_adornments.md#states) |
 | 文字轮廓 | 独立颜色与 0–8 dp 宽度；0 关闭，省略继承 | `stroke`，与部件边框分开 |
 | 渐变 | 线性和径向，2–16 个停点；部件填充与绘图层 | `fillGradient`、`gradient`，与同位置纯色互斥 |
 | 图层 | 矩形、椭圆、线、图片、九宫格；前后景和原生状态条件 | `layers`，所有区域合计最多 128 层 |
@@ -29,6 +32,8 @@
 
 - 配色、消息形状和已有设置读取：先用[入门工程](starter/README.md)
 - 文件卡片与菜单联动：[composer.js](composer.js)；[比较 JS 强制覆盖、设计页优先和动态计算](theme_authoring_guide.md#render-priority)
+- 气泡时间、已读、头像活动和统计：[message-adornments.js](message-adornments.js)
+- 行列、可伸缩分割线和局部路径：[星轨](message-adornment-layout.js)；[图形与路径规则](theme_message_adornments.md#shape)
 - 页面渐变与独立文字目标：[foundation.js](foundation.js)
 - 原生过渡与涟漪：[interaction.ts](interaction.ts)，在外部编译成 CommonJS JS
 - 渐变、独立发送按钮、占位文字和文字目标组合：[capabilities.js](capabilities.js)，可以直接作为 JS 入口导入
@@ -44,12 +49,12 @@
 
 `viewport` 提供宿主实际可用宽高 dp、600/840 dp 宽度分类、density 与系统 fontScale，全部冻结只读；测量、更新与示例见[窗口环境](theme_viewport.md)。
 
-JS 上下文当前没有系统能力目录、系统动态色板、聊天正文、时钟、网络、文件、原生桥、按钮事件回调或任意组件树。原生按下状态、渐变绘制和过渡不逐帧执行 JS。
+`context` 不提供聊天正文、草稿、系统能力目录、网络、文件、原生桥或任意组件树。`adornments` 的第二个参数 `msg` 构造延迟绑定；`msg.currentTime()` 让宿主显示当前时间，不给 JS 返回时间戳或定时器。原生显示状态和时钟变化不逐帧运行 JS。
 
-源码 64 KiB、结果 128 KiB、QuickJS 内存 16 MiB，模块加载和 render 各最多 100 ms。素材上限为 96 个 ID、单文件 8 MiB、总源码加素材 64 MiB、解码位图 41,943,040 像素。字体不计入位图像素；SVG 另限 512 KiB。完整主题根 JSON 最多 17 层，脚本工程和结果最多 16 层；完整包另限 64 个 ZIP 条目，与素材 ID 数分别计算。详见[完整预算](theme_authoring_guide.md#limits)。
+源码 64 KiB、结果 128 KiB、QuickJS 内存 16 MiB，模块加载、`render`、`message.textDecorators` 和 `message.adornments` 各最多 100 ms。素材上限为 96 个 ID、单文件 8 MiB、总源码加素材 64 MiB、解码位图 41,943,040 像素。字体不计入位图像素；SVG 另限 512 KiB。完整主题根 JSON 最多 17 层，脚本工程和结果最多 16 层；完整包另限 64 个 ZIP 条目，与素材 ID 数分别计算。详见[完整预算](theme_authoring_guide.md#limits)。
 
 ## 编辑能力与取景范围
 
-[机器可读清单](capabilities.json)里的 `actions` 是 12 个动作按钮容器，不是工作室命令；`pages` 是可编辑背景，不是自动取景列表。`page.tokenConfig` 只用于兼容导入，不用于新主题。
+[机器可读清单](capabilities.json)里的 `messageAdornments` 是独立的脚本能力索引，不是 `Appearance` 字段或额外的 Surface ID。`bindings` 列出绑定名，`positions` 列出可用位置，`limits` 按一次返回计数。清单里的 `actions` 是 12 个动作按钮容器，不是工作室命令；`pages` 是可编辑背景，不是自动取景列表。`page.tokenConfig` 只用于兼容导入，不用于新主题。
 
 助手应通过 `inspect` 的 `targets`、`fields` 和 `scenes` 分别确认可编辑目标、字段和可预览场景。例如 `page.aiChat` 的原生样例需要 `scene: "pages"` 和 `page_id: "page.aiChat"`；其他页面可在工作室中手动查看。参见[命令速查](theme_studio_commands.md#preview)。

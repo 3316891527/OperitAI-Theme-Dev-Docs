@@ -10,6 +10,7 @@
 - [外观顶层](#appearance)、[原生区域与扩展目标](#surfaces)、[区域字段](#surface-fields)、[配色](#palette)、[排版](#typography)
 - [浅深模式](#modes)、[交互状态](#states)、[图标](#icons)、[图层](#layers)、[资源](#assets)
 - [JS 契约](#javascript)、[执行与容量上限](#limits)、[保存和工程信息](#workflow)、[打包分享](#sharing)、[排错](#troubleshooting)
+- [消息附加组件](theme_message_adornments.md)、[时间和状态](theme_message_adornments.md#states)、[徽章与自适应分割线](theme_message_adornments.md#layout)、[矢量路径](theme_message_adornments.md#path)
 - [协作开发与预览](theme_collaboration.md#example)、[交付前自查](#review)
 
 <a id="capabilities"></a>
@@ -21,7 +22,7 @@ JSON 保存静态外观；JS 根据当前浅深模式、原生配色和已有主
 
 接口的可配置范围由下文列出的原生接入点决定。没有任意页面坐标、Flex/Grid/CSS、业务组件树、聊天内容读取、模型调用、工具调用、按钮事件脚本或自定义业务表单。图层是容器内的绘制数据，不会创建可以单独点击的控件。原生布局、输入、滚动、发送和无障碍行为继续由 Android 界面持有。
 
-JS 在计算和批量组织样式方面很灵活；能表达的最终结果仍是本文的 `Appearance`。制作完整皮肤有空间，做网页级交互、动态业务插件或连续动画需要另外的原生接口。执行预算见“JS 运行环境与上限”。
+`render` 计算 `Appearance`。另外两个可选入口相互独立：[正文装饰器](theme_script_api.md#聊天正文文字装饰器)修饰已有文字，[消息附加组件](theme_message_adornments.md)在已有气泡和头像周围增加文字、几何图形与行列布局。它们不提供网页交互或业务插件能力。执行预算见“JS 运行环境与上限”。
 
 <a id="quickstart"></a>
 ## 第一次制作
@@ -167,10 +168,10 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | --- | --- | --- |
 | `background` | 主界面、角色草稿预览的装饰 | 位于媒体背景上方、业务界面下方；`padding` 必须全为 0 |
 | `userMessage` | 发送方 Cursor/Bubble 消息 | 形状、填色、文字样式、装饰及宽度；已有消息分片仍逐片绘制 |
-| `assistantMessage` | 助手 Cursor/Bubble 消息 | 同上；Cursor 助手背景原有不透明度可能为 0 |
+| `aiMessage` | AI Cursor/Bubble 消息 | 同上；Cursor AI 消息背景原有不透明度可能为 0 |
 | `composer` | Classic/Agent 输入容器 | 形状、填色、描边、留白、最小高度、装饰；输入文字读取局部排版 |
 | `userAvatar` | 消息中的发送方头像 | `size`、形状与装饰；实际头像图片由原主题设置提供 |
-| `assistantAvatar` | 消息中的助手头像 | 同上；不会改变角色头像身份数据 |
+| `aiAvatar` | 消息中的 AI 头像 | 同上；不会改变角色头像身份数据 |
 | `statusBar` | 系统时间、信号和电量所在的顶部栏 | 填色、渐变、图层与背景透明度；图标仅支持跟随主题、深色或浅色，实际内容、字体与尺寸由系统控制 |
 | `appBar` | 主顶栏、聊天标题栏 | 填色、形状、内侧描边与装饰；当前聊天标题使用区域排版，控件行保留原有固定高度 |
 | `navigation` | 手机抽屉、平板侧栏的内容容器 | 容器装饰及继承它的内容样式；保留导航结构 |
@@ -235,7 +236,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 | `strokeWidth` | 数值 | `0` | `0..16 dp`；设置描边色且宽度为 0 时不画描边 |
 | `elevation` | 数值或 `null` | `null` | `0..24 dp`，由装饰阴影或原生材质接入点消费 |
 | `minHeight` | 数值 | `0` | `0..256 dp`，最小高度，不能抵消原控件的最低约束 |
-| `size` | 数值或 `null` | `null` | 仅 `userAvatar/assistantAvatar`，`16..96 dp` |
+| `size` | 数值或 `null` | `null` | 仅 `userAvatar/aiAvatar`，`16..96 dp` |
 | `messageWidth` | 数值 | `1` | 仅双方消息可为 `0.3..1`；其余区域必须保持 `1` |
 | `textStyle` | `Typography` | 默认排版 | 读取该区域排版的内容使用；与全局排版可叠加 |
 | `states` | 状态名到 `SurfaceState` 的对象 | `{}` | 颜色、描边宽度与透明度的条件覆盖 |
@@ -324,7 +325,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
       "contentColor": "#FFFFFFFF",
       "textStyle": { "stroke": { "color": "#FF225588", "width": 2 } }
     },
-    "assistantMessage": { "textStyle": { "stroke": { "width": 0 } } }
+    "aiMessage": { "textStyle": { "stroke": { "width": 0 } } }
   }
 }
 ```
@@ -565,7 +566,7 @@ JSON 使用 UTF-8，不支持注释、尾随逗号、单引号或 `undefined`。
 - 填色自身的 ARGB alpha 只改变填色，不会顺带隐藏图层
 - 图层 `opacity` 乘以该入口原有背景不透明度；`background` 使用 `background_image_opacity`
 - Surface `opacity` 是部件制作透明度，状态 `opacity` 再与之相乘；原生适配器处理部件与内容合成
-- 区域原有背景不透明度为 0 时，装饰也不可见；Cursor 助手背景原有值尤其需要检查
+- 区域原有背景不透明度为 0 时，装饰也不可见；Cursor AI 消息背景原有值尤其需要检查
 
 做透明图片边框时，把 `fillColor` 设为 `#00000000`，保留大于 0 的区域背景不透明度，再绑定图层。非零 `blur` 在低于 Android 12 的设备上会明确校验失败；该模糊作用于装饰层自身，不是读取页面后景的玻璃材质。
 
@@ -638,6 +639,8 @@ SVG 仅允许以下元素：`svg/g/path/rect/circle/ellipse/line/polyline/polygo
 
 ### 模块契约
 
+只改外观写 `render` 即可。加已读、时间、状态或图形时，在同级 `message` 下写 `adornments(context, msg)`，不要把节点放进 `Appearance` 或 `layers`。保留原有脚本的写法见[追加功能](theme_message_adornments.md#coexist)。
+
 入口必须提供 `module.exports = { apiVersion: 1, render(context) { ... } }`。只有一个入口文件，不提供模块加载器；辅助函数直接放在同一文件，或在外部制作环境先打包为单文件 CommonJS。
 
 `render` 必须同步返回可序列化的 `Appearance` 对象，包含数字 `apiVersion: 1`。不能返回 `Promise`、字符串、完整工程清单或角色 `config`。循环引用、函数和不可序列化数据不适合作为外观输出；最终 JSON 必须符合本手册结构。
@@ -671,7 +674,7 @@ SVG 仅允许以下元素：`svg/g/path/rect/circle/ellipse/line/polyline/polygo
 
 1. **读基础配置。** 设计页和 `theme.json` 编辑的是同一份工程外观，即脚本清单的 `appearance`。当前明暗模式中同 ID 的部件会整体替换公共部件，不逐字段拼接。比如深色里只写了填色，公共部件的形状就不会一并带入。
 2. **生成只读输入。** `context.appearance` 是模式展开后的快照，`modes` 已清空。运行时在加载模块前递归冻结整个 `context`。可以读取或展开它，不能对它赋值、删除字段或向原数组 `push`。冻结的是本次输入，不是以后所有预览。
-3. **计算最终外观。** `render` 同步返回完整外观。宿主校验结果，按当前模式展开返回值中显式提供的 `modes`，不会再从基础配置补齐遗漏字段，也不把结果写回设计页或 JSON。`message.textDecorators(context)` 收到的仍是同一份输入，不是 `render` 的返回值。
+3. **计算最终外观。** `render` 同步返回完整外观。宿主校验结果，按当前模式展开返回值中显式提供的 `modes`，不会再从基础配置补齐遗漏字段，也不把结果写回设计页或 JSON。`message.textDecorators(context)` 和 `message.adornments(context, msg)` 收到的仍是同一份 `context`，不是 `render` 的返回值。消息时间和状态变化由原生组件消费绑定，脚本无需为每条消息重新运行。
 4. **输入变化再算。** 源码同步、草稿变化、相关主题参数、配色、明暗模式或实际窗口与字号变化都可能触发新求值。宿主合并约 75 ms 内的连续变化，普通界面重绘复用结果。每轮使用新的 QuickJS 实例；不要借模块变量记录上次编辑顺序。应用到角色保存的是工程引用，不是把某次预览固化成 JSON。
 
 #### 同一个文件部件，三种写法
@@ -763,12 +766,13 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 | 资源或执行项目 | 当前上限 | 制作建议 |
 | --- | --- | --- |
 | JS 源码 | 65,536 字节，64 KiB | 单文件，辅助代码也计入 |
-| JS 外观结果 | 131,072 字节，128 KiB | 统计序列化后的 UTF-8 字节 |
+| 外观、正文装饰、附加组件结果 | 每项 131,072 字节，128 KiB | 分别统计传回宿主的序列化 UTF-8 字节，绑定也会展开为描述 |
+| [附加组件树](theme_message_adornments.md#limits) | 根 12、全树 48、单容器子项 12、容器深度 3 | 按一次返回计，独立于图层数与 SVG 素材元素数 |
 | 独立脚本工程清单 | 65,536 字节，64 KiB | 保存的静态外观、素材映射和工程信息合计 |
 | 独立脚本 JSON 深度 | 16 层 | 对象与数组都计层 |
 | QuickJS 内存 | 16 MiB | 包含执行与对象开销，不能全部用于最终数据 |
 | 原生栈 | 256 KiB | 避免深递归 |
-| 模块加载、render 调用 | 分别最多 100 ms | 包含对应阶段的计算，100 ms 是硬限制，不是目标帧时长 |
+| 模块加载、`render`、`message.textDecorators`、`message.adornments` | 分别最多 100 ms | 包含对应阶段的计算，100 ms 是硬限制，不是目标帧时长 |
 | 素材声明 | 最多 96 个 ID | 图片和字体共用额度 |
 | 单素材文件 | 8 MiB | SVG 另有更小限制 |
 | JS 与素材字节总计 | 64 MiB | 按实际工程文件统计 |
@@ -867,6 +871,7 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 | `synchronous appearance object` | 去掉 `async/Promise`，同步返回外观对象 |
 | 冻结对象赋值失败 | 用展开或新数组创建结果；不修改 context 内任何对象 |
 | 可视化改动没出现 | 按[三层值](theme_collaboration.md#resolve-appearance)区分模式覆盖与脚本改写，再选择[保留策略](#render-priority) |
+| 附加组件预览为空 | 先核对 JS 入口和锚点，改用固定文字排除缺状态与缺统计；看[组件排错](theme_message_adornments.md#check)，不要用 `resolve` 枚举节点 |
 | 图层不显示 | 检查区域背景不透明度、Surface/图层 opacity、placement、state、bounds 和素材引用 |
 | 调整描边仍看不到边线 | 确认当前浅深模式、可见描边色和正数 `strokeWidth`；继承色只在已有原生边框的控件上调整宽度。`input` 已接入 Classic/Agent 真实外框，背景不展示描边；线段类型最少画 1 个物理像素 |
 | 看不到原有背景图片 | 检查是否配置了不透明背景区域填色或覆盖整屏的图层 |
@@ -889,6 +894,7 @@ QuickJS 计算预算和 Android 绘制成本分别受约束。即使没有超过
 ## 交付前自查
 
 - **只改了指定位置吗？** 对比修改前后的目标，尤其是另一种明暗模式和未指定的消息一侧。手改值被脚本改回时，用[对比最终值](theme_collaboration.md#example)的方法定位。
+- **新增内容能正确收起吗？** 看缺统计或没有匹配分支时是否留下单位、圆点或空背景。头像关闭和分片长消息要按真实锚点判断。
 - **日常内容还看得清吗？** 试一条短消息和一条带链接或代码的长消息，查看文字、头像、气泡边缘和输入提示。输入栏聚焦、按钮禁用时也要能分辨状态。
 - **资源齐全吗？** 核对真实素材、字体缺字和深浅色对比。分享前检查原件授权与个人媒体，确认接收方需要的是工程、完整主题还是参数码。
 - **交付到了哪里？** 草稿、预览、角色生效和导出文件是四种不同结果。要检查重导时，先保存手上的工程，再用工作室“导入工程”打开导出副本，避免用完整主题导入覆盖现有角色。

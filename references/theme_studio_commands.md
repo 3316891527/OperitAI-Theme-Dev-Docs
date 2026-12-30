@@ -109,6 +109,8 @@ const fields = await Tools.SoftwareSettings.exec(["theme_studio", "inspect", JSO
 
 `input_style` 取 `classic` 或 `agent`。自定义 `viewport` 需同时给 `width_dp`、`height_dp`、`density`、`font_scale`，不要用像素替代 dp。`time_ms` 控制 GIF 采样时刻，不是动画录制。`rect_px` 按左、上、宽、高表示。图片通路与可见范围见[素材与预览](theme_collaboration.md#media)。
 
+**消息附加组件。** `validate` 的 `full` 可发现脚本运行或节点声明错误，`resolve` 的 `path` 只查 `Appearance`，不能查 `message.adornments`。消息取景用 `aiMessage` 或 `userMessage`；`aiMessage` 可配合 `state: "expanded"`。`aiAvatar`、`userAvatar` 和节点 ID 都不是取景焦点，检查头像请看聊天全景。不能把 `msg.aiState` 的键当作预览 `state`。见[已有工程的修改与取景](theme_collaboration.md#message-nodes)。
+
 <a id="history"></a>
 ## 历史记录
 

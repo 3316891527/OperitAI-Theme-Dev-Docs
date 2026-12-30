@@ -25,6 +25,8 @@
 
 [消息正文装饰器的 `style.colorGradient`](theme_script_api.md#聊天正文文字装饰器) 复用同一结构，边界是命中片段在各显示行上的排版范围。文字渐变通过脚本声明，不属于工作室的部件填充或图层渐变控件。
 
+[消息附加组件](theme_message_adornments.md#shape)复用相同渐变结构。行列容器用 `style.fillGradient`，几何图形用 `style.gradient`。附加 `text` 的颜色用 `style.color`，不要把正文规则的 `colorGradient` 当成附加文字字段。
+
 ## 背景整体模糊
 
 全局背景与每个 `page.*` 目标可独立声明 `Surface.backgroundBlur`，单位 dp，范围 `0..30`，零表示关闭。字段默认零，未启用时不增加导出字段；现有主题的图层模糊和渐变保持原义。需要 Android 12 或更新版本，与现有图片图层模糊使用相同的平台要求。
@@ -124,7 +126,7 @@
 - `page.logcat`
 - `page.markdownDemo`
 - `page.speechToText`
-- `page.defaultAssistantGuide`
+- `page.defaultAiGuide`
 
 ## 独立文字样式
 

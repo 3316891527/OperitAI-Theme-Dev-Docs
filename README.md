@@ -20,6 +20,12 @@
 2. 打开「源码 → theme.json」，把浅色模式 `palette.light.primary` 的 `#386A4C` 改成 `#6151BA`，同步后切换浅色和深色预览。只改了 `light` 时，深色模式应保留原来的主色。
 3. 满意后选择「应用到角色草稿」，返回主题页保存。只想学习源码时，阅读[入门工程说明](references/starter/README.md)即可，无需导入。
 
+## 在聊天里增加原本没有的内容
+
+例如「AI 头像下放一颗小星星，空闲时显示消息时间，回复时切成输入中；气泡下方的细线和名字等宽」。用 [消息附加组件](references/theme_message_adornments.md) 可以在 JS 中声明这些原生装饰，不需要读取正文或修改聊天记录。
+
+想直接看效果，可在工作室副本里**任选一份导入脚本**：[时间、状态和统计](references/message-adornments.js) 或 [星轨：徽章与矢量路径](references/message-adornment-layout.js)。两份脚本均可独立使用，不依赖外部素材。要沿用原有主题，按[合并现有入口](references/theme_message_adornments.md#coexist)追加需要的节点。
+
 ## 按任务找资料
 
 | 想做什么 | 从哪里开始 |
@@ -31,6 +37,8 @@
 | 改文件卡片、替换图标或关闭加号旋转 | [文件附件与菜单](references/theme_authoring_guide.md#composer-attachments) · [旋转与光圈](references/theme_authoring_guide.md#menu-indicator) |
 | 设计页选了圆角，为什么仍显示切角？ | [三种优先权写法](references/theme_authoring_guide.md#render-priority) · [可导入示例](references/composer.js) |
 | 让主题适应屏幕大小 | [只读窗口参数](references/theme_viewport.md) · [示例脚本](references/viewport.js) |
+| 给头像加状态、气泡旁加已读 | [锚点与内外两侧](references/theme_message_adornments.md#anchor) · [状态映射](references/theme_message_adornments.md#states) |
+| 画徽章、圆环、星形或自适应分隔线 | [行列与占位](references/theme_message_adornments.md#layout) · [用 JS 生成路径](references/theme_message_adornments.md#path) |
 | 装饰聊天正文 | [文字装饰器](references/theme_script_api.md#聊天正文文字装饰器) · [正则与 Markdown 示例](references/message-text-decorators.js) |
 | 查询支持的目标和参数 | [能力索引](references/theme_capabilities.md) · [设置参考](references/theme_settings_reference.md) · [类型声明](references/oktheme.d.ts) |
 | 导入报错、脚本没有生效 | [源码诊断](references/theme_source_assistance.md) · [排错](references/theme_authoring_guide.md#troubleshooting) |

@@ -3,10 +3,10 @@
   "commonSurfaces": [
     "background",
     "userMessage",
-    "assistantMessage",
+    "aiMessage",
     "composer",
     "userAvatar",
-    "assistantAvatar",
+    "aiAvatar",
     "statusBar",
     "appBar",
     "navigation",
@@ -104,7 +104,7 @@
     "page.logcat",
     "page.markdownDemo",
     "page.speechToText",
-    "page.defaultAssistantGuide"
+    "page.defaultAiGuide"
   ],
   "icons": [
     "composer.settings",
@@ -413,7 +413,7 @@
       "imported-assets"
     ],
     "commonJs": "QuickJS compile-only diagnostics",
-    "commonJsCompletion": "installed context member completions",
+    "commonJsCompletion": "context members, message entry points, scoped msg bindings and adornment literal keys",
     "editor": "shared workspace editor",
     "completionInteraction": [
       "cursor popup",
@@ -430,5 +430,202 @@
     "projectOptions": "source edit menu",
     "capabilityPanel": "installed application models and Android SDK",
     "minimumBlurSdk": 31
+  },
+  "messageAdornments": {
+    "documentation": "theme_message_adornments.md",
+    "examples": [
+      "message-adornments.js",
+      "message-adornment-layout.js"
+    ],
+    "entry": "message.adornments(context, msg)",
+    "sourceOnly": true,
+    "interactive": false,
+    "rootTypes": [
+      "text",
+      "row",
+      "column",
+      "shape"
+    ],
+    "childTypes": [
+      "text",
+      "row",
+      "column",
+      "shape",
+      "spacer"
+    ],
+    "rootOnly": [
+      "target",
+      "position",
+      "alignment",
+      "gap",
+      "offset"
+    ],
+    "positions": {
+      "userMessage": [
+        "top",
+        "bottom",
+        "innerSide",
+        "outerSide"
+      ],
+      "aiMessage": [
+        "top",
+        "bottom",
+        "innerSide",
+        "outerSide"
+      ],
+      "userAvatar": [
+        "top",
+        "bottom"
+      ],
+      "aiAvatar": [
+        "top",
+        "bottom"
+      ]
+    },
+    "alignment": {
+      "top": [
+        "start",
+        "center",
+        "end"
+      ],
+      "bottom": [
+        "start",
+        "center",
+        "end"
+      ],
+      "innerSide": [
+        "top",
+        "center",
+        "bottom"
+      ],
+      "outerSide": [
+        "top",
+        "center",
+        "bottom"
+      ]
+    },
+    "containers": {
+      "row": {
+        "alignItems": [
+          "top",
+          "center",
+          "bottom"
+        ],
+        "matchParent": "height"
+      },
+      "column": {
+        "alignItems": [
+          "start",
+          "center",
+          "end"
+        ],
+        "matchParent": "width"
+      }
+    },
+    "shapes": [
+      "rect",
+      "ellipse",
+      "circle",
+      "path"
+    ],
+    "matchParentShapes": [
+      "rect",
+      "ellipse",
+      "path"
+    ],
+    "styles": {
+      "text": [
+        "fontSize",
+        "weight",
+        "letterSpacing",
+        "fontStyle",
+        "color",
+        "opacity"
+      ],
+      "container": [
+        "fillColor",
+        "fillGradient",
+        "radius",
+        "strokeColor",
+        "strokeWidth",
+        "opacity"
+      ],
+      "shape": [
+        "color",
+        "gradient",
+        "strokeColor",
+        "strokeWidth",
+        "opacity"
+      ],
+      "rectOnly": [
+        "radius"
+      ]
+    },
+    "bindings": {
+      "tag": "msg.text",
+      "fields": [
+        "roleName",
+        "modelName",
+        "provider",
+        "inputTokens",
+        "outputTokens",
+        "cachedInputTokens",
+        "totalTokens",
+        "cacheHitRate",
+        "tps",
+        "waitDuration",
+        "outputDuration"
+      ],
+      "timeMethods": [
+        "messageTime",
+        "sentAt",
+        "completedAt",
+        "currentTime"
+      ],
+      "formats": [
+        "HH:mm",
+        "HH:mm:ss",
+        "hh:mm a",
+        "MM-dd HH:mm",
+        "yyyy-MM-dd",
+        "yyyy-MM-dd HH:mm:ss",
+        "iso"
+      ],
+      "defaultFormat": "HH:mm",
+      "defaultTimeZone": "system",
+      "states": {
+        "userState": [
+          "idle",
+          "draft",
+          "queued",
+          "sending"
+        ],
+        "aiState": [
+          "idle",
+          "processing",
+          "connecting",
+          "thinking",
+          "writing",
+          "executingTool",
+          "processingToolResult",
+          "summarizing",
+          "executingPlan"
+        ],
+        "replyState": [
+          "sent",
+          "read"
+        ]
+      }
+    },
+    "limits": {
+      "roots": 12,
+      "nodes": 48,
+      "childrenPerGroup": 12,
+      "containerDepth": 3,
+      "textPartsPerExpression": 33,
+      "textPartsPerNode": 96,
+      "literalUtf16PerNode": 256,
+      "resolvedUtf16PerNode": 1024
+    }
   }
 }
