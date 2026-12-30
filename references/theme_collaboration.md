@@ -10,6 +10,8 @@
 
 > 我在手机上改好了深色气泡，已经保存到工作室。从这份草稿接着做，只改浅色的文字对比度，保留我改的深色样式。
 
+> 保留原来的附件卡片和引号高亮，只在 AI 气泡下加一个名字和速度的组合。没有速度时只留名字。看聊天预览，不要应用。
+
 > 用我发的字体做一张中英混排样张，和系统字体对照。先不要替换主题里的字体。
 
 通常只需说明想改哪里、要保留什么，不必先找工程 ID 或截图。下面是助手执行这些任务时需要的步骤。需要原件、授权或打开前台界面时，再告诉用户具体缺少什么。
@@ -115,6 +117,19 @@
 按 `frames[].mode`、`side` 和 `revision` 核对图片，不能凭排列顺序猜。`before` 是旧版，`after` 是新版。只预览当前版本时省略 `compare_to`，对应 `current`。
 
 成功后可以告诉用户：“已在「森林 · 小圆角」副本里把输入栏圆角从 24 dp 改为 8 dp，浅色和深色对比图已发到聊天。没有改工作室草稿，也没有应用到角色。” 只有实际收到相应回执时才这样说。下一轮“再圆一点”就沿用 P，重新读取最新版本。
+
+<a id="message-nodes"></a>
+## 接手已有脚本时增加消息组件
+
+1. 用 `project_show` 核对版本与入口名，再读实际 JS。查 `module.exports` 引用了哪个对象，不要只搜索字符串 `message:`。检查是否已有 `textDecorators` 和 `adornments`，保留 `render`、原有方法、素材与无关样式。
+2. 用 `source_patch` 修改入口文本，不向 `theme.json` 增加 `message`。已有节点时追加到返回数组，核对同级 ID，参见[共存示例](theme_message_adornments.md#coexist)与[可选统计分节点](theme_message_adornments.md#binding)。
+3. 按新 `revision` 做 `validate` 的 `full`。`resolve` 对比的是 `Appearance`，所以新增节点后 `resolved` 与原来相同是正常的。再查 `inspect` 的 `scenes`，优先看整个 `chat`，必要时按下例看 AI 消息局部。
+
+```json
+{"args":["theme_studio","preview","{\"project_id\":\"P\",\"expected_revision\":\"R1\",\"scene\":\"chat\",\"focus\":\"aiMessage\",\"crop\":\"focus\",\"modes\":[\"light\",\"dark\"],\"delivery\":\"chat\"}"]}
+```
+
+AI 气泡的 `focus`、附加节点的 `target` 和外观区域都写 `aiMessage`。看头像或两侧装饰时移除 `focus` 和 `crop`，使用聊天全景。样例不模拟真实网络或思考过程，不能用 `state: "thinking"` 强行切换。`delivery: "chat"` 只表示给用户看，不表示助手已看见。仅需手写代码时，不执行上述命令。
 
 <a id="handoff"></a>
 ## 用户手动修改后，怎样接着做

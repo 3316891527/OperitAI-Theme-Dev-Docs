@@ -4,13 +4,13 @@
 
 `.oktheme` 同时携带原有主题参数、声明式外观、JavaScript 和绘图素材。主题属于角色卡或角色组，沿用草稿、预览、保存、放弃和重置；Android Compose 绘制原生界面，独立 QuickJS 实例计算外观数据。
 
-主题页内的原生工作室提供配色、输入按钮素材、消息与头像和常用原生组件制作。没有提供任意页面重排、业务控件创建或场景树布局；素材替换保留原控件的点击、输入和无障碍行为。
+主题页内的原生工作室提供配色、输入按钮素材、消息与头像和常用原生组件制作。支持在固定锚点增加[非交互附加组件](#消息附加组件)，不提供任意页面重排或业务控件创建；素材替换保留原控件的点击、输入和无障碍行为。
 
 ## 制作流程
 
 1. 在主题设置中选择角色卡或角色组，打开“基础 → 主题工作室 → 创作主题”。工作室使用原生全屏界面，编辑器外壳跟随当前应用的浅色、深色或系统模式，文字与图标使用配套内容色
 2. 顶部保留“设计／源码／资源”三个工作区。“设计”区使用一条预览工具栏：左侧下拉选择聊天、常用组件、侧栏与顶栏场景，右侧切换浅深模式，并保留全屏与展开／收起。场景和部件选择相互联动。聊天标题位于顶部，消息靠下排列，输入区贴底；小预览满宽等比显示并可上下滚动，选中菜单及已接入的部件后按实际边界定位；全屏完整适配同一场景。预览可收起，没有自由拖拽分隔条。预览模式与编辑器外壳独立，聊天场景可选择经典或智能体，复用正式消息、顶栏、输入与经典设置条；侧栏共用展示布局与历史行，常用组件可打开真实弹窗和面板。预览使用固定数据且点击不触发会话业务，实际内容和窗口尺寸仍会影响画面
-3. 打开部件选择页，通过分组侧栏和搜索选择 24 个通用区域、12 个独立动作按钮、64 个页面背景、可视化图标或全局排版与配色。文件图标槽只在源码中绑定。只有容器提供图层；按钮、图标按钮及导航项提供其实际交互状态。全局字体、全局配色和图标不显示图层或状态页签。全局和区域排版均可设置浅深文字颜色，普通主题页字体窗口编辑同一份全局文字色；颜色跟随角色草稿保存和放弃。形状、字体等属性选项等分整行，最小触控高度 52 dp，较多选项换行展示
+3. 打开部件选择页，通过分组侧栏和搜索选择 24 个通用区域、12 个独立动作按钮、63 个页面背景、可视化图标或全局排版与配色。文件图标槽只在源码中绑定。只有容器提供图层；按钮、图标按钮及导航项提供其实际交互状态。全局字体、全局配色和图标不显示图层或状态页签。全局和区域排版均可设置浅深文字颜色，普通主题页字体窗口编辑同一份全局文字色；颜色跟随角色草稿保存和放弃。形状、字体等属性选项等分整行，最小触控高度 52 dp，较多选项换行展示
 4. 所有颜色入口打开统一选色器，包含饱和度与明度、色相、透明度、ARGB、RGBA、预设颜色和素材图片点按取色。浅色与深色列独立保存。图标只有已绑定素材的模式才能编辑固定着色
 5. “资源”区导入 PNG、JPEG、GIF、WebP、静态 SVG、TTF、OTF；支持网格和列表、搜索、图片/图标/字体分类、嵌套文件夹、重命名与移动。GIF 按源文件帧延时与循环次数播放，支持普通图片图层和图标，不可用作九宫格。素材标识保持不变，路径改动不破坏静态外观绑定；被静态外观引用的资源不能删除，文件夹只能在空目录时删除
 6. “源码”区单独铺满工作区，编辑 `theme.json`、`manifest.json` 和清单指定的 JS 入口。支持行号、查找、JSON 字符串高亮、JavaScript 轻量语法高亮、JSON 格式化及脚本文件导入。源码区使用独立的浅深成对配色，数字、上下文名称、函数、注释和行号不受角色主副色影响。切换工作区或源文件前先校验并同步；解析失败保留未同步文本，不能应用或导出
@@ -44,8 +44,8 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 ## 已接入的原生区域
 
 - `background`：主界面与草稿预览的装饰，位于媒体背景上方、业务界面下方；声明填色或图层后普通内容承载面透明，工作区保持独立实色底面
-- `userMessage`、`assistantMessage`：双方 Cursor/Bubble 消息正文、宽度比例、文字样式和原生容器形状；包括现有宽窄布局和图片气泡路径。已有消息分片仍逐片绘制
-- `userAvatar`、`assistantAvatar`：消息头像尺寸、外形和装饰；不修改头像身份数据
+- `userMessage`、`aiMessage`：双方 Cursor/Bubble 消息正文、宽度比例、文字样式和原生容器形状；包括现有宽窄布局和图片气泡路径。已有消息分片仍逐片绘制
+- `userAvatar`、`aiAvatar`：消息头像尺寸、外形和装饰；不修改头像身份数据
 - `composer`：Classic/Agent 输入容器，支持形状、填色、描边、尺寸、留白、图层和字体
 - `composer.attachment.chip`：输入区与 Bubble、Cursor 已发送消息共用的普通文件卡片；支持 `rounded`、`cut`、排版及常驻背景图层。不改变移除、预览、图片、语音或失效提示。
 - `input`：Classic/Agent 真实输入外框的填色、形状、描边、留白与局部排版；其他业务表单与工作室自身表单不自动接入该部件
@@ -68,7 +68,7 @@ tsc --strict --target ES2020 --module commonjs --outDir dist minimal.ts
 - `palette.light/dark`：36 个 Material 颜色 token。包括 primary/secondary/tertiary 的前景与容器、background/surface、surfaceVariant、inverse、error、outline、scrim、surfaceTint，以及 surfaceBright/surfaceDim 和五档 surfaceContainer；完整 token 名称以类型声明为准
 - `textStyles`：15 个文字角色与 9 个语义文字位置的独立样式，支持字重与描边，完整列表见扩展说明
 - `typography`：全局字体类别 `default/sans-serif/serif/monospace/cursive` 或 `asset:<素材标识>` 的 TTF/OTF 字体，字号比例 `scale`、行高倍数 `lineHeight` 、字间距 `letterSpacing` 和可选文字色 `color`；可选 `stroke: { color, width }` 独立控制文字描边，宽度为 `0..8 dp`。区域省略时继承上级，`width: 0` 可单独关闭，不影响气泡边框。
-- `surfaces`：24 个通用区域、12 个独立动作按钮和 64 个页面背景的局部外观，共 100 个可编辑 ID
+- `surfaces`：24 个通用区域、12 个独立动作按钮和 63 个页面背景的局部外观，共 99 个可编辑 ID
 - `icons`：按钮、导航项或文件标签的图像绑定，只替换图像
 - `modes.light/dark`：按模式覆盖 `surfaces/icons/typography/textStyles`。未声明的部件保留公共外观；声明的单个部件以完整局部对象替换公共部件，局部对象中未指定的字段使用模型默认值。模式展开后才传入脚本，脚本返回的模式覆盖也按当前模式展开
 
@@ -143,8 +143,8 @@ Promise、循环引用、未知字段、非法数值和不支持的机器版本�
 
 容量与执行预算：
 
-- JS 64 KiB，外观结果 128 KiB，独立脚本清单 64 KiB，JSON 深度最多 16 层
-- QuickJS 16 MiB 内存、256 KiB 原生栈，模块加载、`render` 与 `message.textDecorators` 分别最多 100 ms
+- JS 64 KiB，外观、正文装饰和附加组件结果各 128 KiB，独立脚本清单 64 KiB，JSON 深度最多 16 层
+- QuickJS 16 MiB 内存、256 KiB 原生栈，模块加载、`render`、`message.textDecorators` 和 `message.adornments` 分别最多 100 ms
 - 最多 96 个图片与字体素材，单个最多 8 MiB，源码与素材总计最多 64 MiB
 - 位图总预算 41,943,040 像素，单张也受同一上限约束，所有部件合计最多 128 层
 - 单 SVG 最多 512 KiB、2048 节点、24 层；允许静态形状、路径、分组、渐变与裁切，禁用脚本、事件、动画、外部资源、样式表、DOCTYPE 和 ENTITY
@@ -176,6 +176,17 @@ Markdown 选择器在 `aiMessage` 的可见文字上匹配。`{ markdown: "empha
 用户文本以空行分段，AI 以渲染后的标题和正文段落为块。跨块引号分开匹配，行内代码和公式占位保留原有样式。表格单元格、代码块、卡片和界面固定标签由各自渲染器处理。流式正文只对尚无缓存结果的块发起后台匹配。
 
 每次主题求值最多收集 24 条规则。单条表达式限 384 个 UTF-16 单元、512 条 RE2/J 指令，并限制源码中计数重复的展开规模。单块最多匹配 8192 个 UTF-16 单元，每条正则最多查找 128 次，每块按规则优先顺序收集至多 256 个命中。超过块长度预算的正文使用原有样式。这些限制同时适用于主题工作室预览。
+
+## 消息附加组件
+
+`module.exports.message.adornments(context, msg)` 同步返回原生组件数组。它与 `message.textDecorators(context)` 独立可选，两个方法都不替代必填的 `render(context)`。写在入口 JS，不写入外观 JSON。`msg` 构造不透明绑定描述，JS 不会收到真实聊天内容、草稿、思考或工具数据。
+
+- [选择锚点](theme_message_adornments.md#anchor)：`userMessage`、`aiMessage`、`userAvatar`、`aiAvatar`。仅消息支持 `innerSide` 与 `outerSide`，两侧都在气泡外。四个锚点与 `surfaces` 的区域同名。
+- [文字与绑定](theme_message_adornments.md#binding)：固定文案、单项字段或 `msg.text` 标签模板；[用户、AI 与回复状态](theme_message_adornments.md#states)按对象键选择文案。显示「已读」仅表示关联回复已开始。
+- [行列与占位](theme_message_adornments.md#layout)：只有 `row`、`column` 接受 `children`，`spacer` 只能作子节点。`text` 和 `shape` 可独立挂载，也可作为子节点。最多 12 个根、48 个总节点、3 层容器、每个容器 12 个直接子节点。
+- [矢量图形](theme_message_adornments.md#shape)：`rect`、`ellipse`、`circle`、`path`，支持渐变和描边。仅限部分图形在父容器交叉轴使用 [`matchParent`](theme_message_adornments.md#match)。
+
+完整入口：[附加文字](message-adornments.js) · [星轨](message-adornment-layout.js) · [正文与附加组件共存](theme_message_adornments.md#coexist)。类型见 [MessageAdornment 与 MessageBindings](oktheme.d.ts)。
 
 ## 文件与分享码
 

@@ -1,6 +1,6 @@
 ---
 name: Operit_Theme_DEV
-description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）。支持在主题工作室与用户协作开发，用 operit_editor 编辑私有工程、管理素材、对比明暗预览，并按授权交付。涵盖文件附件、菜单展开效果、JSON 与 QuickJS 优先权、文字装饰和响应式布局。
+description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）。支持在主题工作室与用户协作开发，用 operit_editor 编辑私有工程、管理素材、对比明暗预览，并按授权交付。涵盖 JSON 与 QuickJS 优先权、文件附件和菜单、正文装饰、气泡及头像附加组件、已读与输入状态、时间与用量、行列布局和矢量路径。
 ---
 
 # Operit 主题制作
@@ -20,6 +20,13 @@ description: 制作、修改、排查和导出 Operit 原生主题（.oktheme）
 - **先确认谁决定最终值。** 设计页和 `theme.json` 修改同一份基础外观。当前模式按部件整体覆盖公共值，再把只读快照交给 JS。`render` 的返回值不与编辑器结果深合并，也不写回 JSON。冻结只限本次输入，换配置或窗口后会重新计算，不是最后点的操作获胜。
 - **按意图分配字段。** 固定效果把字段写在对象展开之后；允许用户继续调节时，用 `已有值 ?? 默认值` 保留 `0`；增加动态能力只改计算字段，逐层保留其他外观、图层和状态。用 `resolve` 对比 `base → mode_input → resolved`。见[同一张卡片的三种写法](references/theme_authoring_guide.md#render-priority)。
 - **附件与菜单分开改。** `surfaces["composer.attachment.chip"]` 管发送前后的普通文件，`icons["composer.attachment.chip.file"]` 只换文件图标。`composer.attachment` 和 `composer.settings` 的 `menuIndicator` 管旋转与光圈，`states.selected` 管展开颜色；`attachmentMenu` 和 `chatSettingsMenu` 管面板。不要给过期提示、删除图标或文件类型编造接口。见[字段与范围](references/theme_authoring_guide.md#composer-attachments)、[可导入的联动脚本](references/composer.js)。
+
+## 在气泡或头像旁加内容
+
+- **选对入口。** 改现有气泡或头像用 `surfaces` 的 `aiMessage`、`aiAvatar`；只给已有正文着色用 `message.textDecorators`。要新增时间、已读、状态点、徽章或分割线，先读[消息附加组件](references/theme_message_adornments.md)，在实际 JS 入口的 `message.adornments(context, msg)` 返回节点数组。保留已有 `render`、装饰器和节点，不能往 `theme.json` 塞组件。
+- **按锚点组合。** 使用 `userMessage`、`aiMessage`、`userAvatar`、`aiAvatar`。只让根节点定位，先用[文字示例](references/message-adornments.js)验证位置。需要混排、圆环、自绘路径或随内容伸缩的线时，参考[星轨](references/message-adornment-layout.js)的 `row`、`column`、`shape`、`spacer` 和受限 `matchParent`。不要编造图片、交互回调或自由定位字段。
+- **绑定而不读取。** `msg` 不是真实消息。组合动态值用 `msg.text` 标签模板，状态用 `userState`、`aiState`、`replyState` 对象映射，不强转、轮询或索取原文。「已读」只是关联回复已开始的视觉提示。可选统计与角色名分成两个 `text`，避免缺一项时整行消失。
+- **分层验证。** 用 `validate` 的 `full` 校验声明，`resolve` 不返回组件树。原生样例适合看排版，不能证明实时状态已切换；查看 AI 气泡用 `focus: "aiMessage"`，检查头像或气泡外的布局优先看聊天全景。缺少锚点或分支时先查[排错顺序](references/theme_message_adornments.md#check)。
 
 ## 手动制作与查阅
 
