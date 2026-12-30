@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 通用区域 | 24 个，含背景、消息、输入、系统状态栏和三个聊天弹起菜单 | `surfaces`，见[区域字段](theme_authoring_guide.md#surfaces) |
 | 独立动作按钮 | 12 个，每个容器分别设置形状、颜色、图层及状态 | `surfaces["composer.send"]` 等，图像仍由 `icons` 管理 |
-| 页面背景 | 64 个稳定页面目标，不携带会话 ID 或路由参数 | `surfaces["page.packages"]` 等，见[完整目标列表](theme_foundation_extensions.md) |
+| 页面背景 | 63 个稳定页面目标，不携带会话 ID 或路由参数 | `surfaces["page.packages"]` 等，见[完整目标列表](theme_foundation_extensions.md) |
 | 图标素材 | 14 个槽位，保留原有按钮业务和无障碍语义 | `icons` |
 | 配色 | 36 个原生 Material token，可分别配置浅深 | `palette.light/dark` |
 | 文字样式 | 全局、区域以及 15 个文字角色和 9 个语义位置 | `typography`、`surfaces[id].textStyle`、`textStyles[id]` |
@@ -26,7 +26,7 @@
 | 模糊 | 单图层 0–8 dp，全局或页面背景整体 0–30 dp | 非零要求 Android 12/API 31 以上 |
 | 素材 | PNG、JPEG、GIF、WebP、静态 SVG、TTF、OTF，共 96 个资源 ID；GIF 用于图标和普通图层，不用于九宫格 | 工作室“资源”；素材、源码与清单分别受预算限制 |
 
-`surfaces` 提供 100 个可编辑标识，但它们有不同用途；页面背景只提供背景外观，图标槽只替换图像。这些标识不创建业务控件。每个接入位置实际消费的字段见手册。
+`surfaces` 提供 99 个可编辑标识（24 个通用区域、12 个动作按钮和 63 个页面背景），但它们有不同用途；页面背景只提供背景外观，图标槽只替换图像。这些标识不创建业务控件。每个接入位置实际消费的字段见手册。
 
 ## 从效果找到文件
 
@@ -55,6 +55,6 @@
 
 ## 编辑能力与取景范围
 
-[机器可读清单](capabilities.json)里的 `messageAdornments` 是独立的脚本能力索引，不是 `Appearance` 字段或额外的 Surface ID。`bindings` 列出绑定名，`positions` 列出可用位置，`limits` 按一次返回计数。清单里的 `actions` 是 12 个动作按钮容器，不是工作室命令；`pages` 是可编辑背景，不是自动取景列表。`page.tokenConfig` 只用于兼容导入，不用于新主题。
+[机器可读清单](capabilities.json)里的 `messageAdornments` 是独立的脚本能力索引，不是 `Appearance` 字段或额外的 Surface ID。`bindings` 列出绑定名，`positions` 列出可用位置，`limits` 按一次返回计数。清单里的 `actions` 是 12 个动作按钮容器，不是工作室命令；`pages` 是可编辑背景，不是自动取景列表。`page.tokenConfig` 和 `page.help` 仅为旧主题保留读取与导入兼容，不计入可编辑目标。
 
 助手应通过 `inspect` 的 `targets`、`fields` 和 `scenes` 分别确认可编辑目标、字段和可预览场景。例如 `page.aiChat` 的原生样例需要 `scene: "pages"` 和 `page_id: "page.aiChat"`；其他页面可在工作室中手动查看。参见[命令速查](theme_studio_commands.md#preview)。
